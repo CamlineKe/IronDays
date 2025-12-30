@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - The Master Forge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a", // Forged Orange
+                        "primary-dark": "#b45309",
+                        "secondary": "#14b8a6", // Cool Teal
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#0a0a0a", // Deep Black
+                        "surface-dark": "#171717", // Dark Charcoal
+                        "surface-border": "#333333",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171717;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Glow effect for active elements */
+        .glow-active {
+            box-shadow: 0 0 15px rgba(245, 159, 10, 0.3);
+        }
+        .glow-insight {
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.15);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-surface-border bg-surface-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px] fill-1">local_fire_department</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">Iron Days</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<!-- Nav Links (Hidden on small screens) -->
+<nav class="hidden md:flex gap-6 text-sm font-medium text-gray-400">
+<a class="hover:text-primary transition-colors" href="#">Daily Log</a>
+<a class="text-white" href="#">Master Forge</a>
+<a class="hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<div class="h-6 w-px bg-surface-border hidden md:block"></div>
+<div class="flex gap-3">
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-surface-border/50 text-gray-300 hover:text-white hover:bg-surface-border transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-surface-border/50 text-gray-300 hover:text-white hover:bg-surface-border transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-surface-border" data-alt="User profile avatar showing a determined face" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOsnMFgYkog6spYecF9fDseCV4gp1VwsbBkR3wtmwwSA0BfADofN87lb0JcXTzWtDN7nUpiYk3G8BoN2x8f0f_k1tluyNF3RKWw4dN6XCP--nKjSsDPiVDY8fPs0aWlIHF0bo9FMRC0B7izAQQ1Sq82uP7HFpwaEQZQwHZ6dl2gCEKPkUM0zYTZJAKa6vRZwgmXUzHj0ZbZmP4Phqigs5rZuTTzjZqVu-xNG1C7cC1EXEt7C41oA86mCVGDdWx8bqdLGgHDDEDIoU");'></div>
+</div>
+</div>
+</header>
+<div class="layout-container flex h-full grow flex-col w-full max-w-[1440px] mx-auto p-4 md:p-6 lg:p-8 gap-8">
+<!-- Header Section: Title + Controls -->
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-white text-4xl md:text-5xl font-black leading-tight tracking-tight uppercase">The Master Forge</h1>
+<p class="text-primary/80 text-lg font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">show_chart</span>
+                    Metrics of Momentum
+                </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 items-center w-full lg:w-auto">
+<!-- Timeframe Selector -->
+<div class="flex p-1 bg-surface-dark rounded-full border border-surface-border w-full sm:w-auto overflow-x-auto">
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-bold text-gray-400 hover:text-white transition-colors">7D</button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-bold text-gray-400 hover:text-white transition-colors">30D</button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-full bg-primary text-background-dark shadow-lg shadow-primary/25 glow-active transition-all text-xs font-bold">90D</button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-bold text-gray-400 hover:text-white transition-colors">YTD</button>
+<button class="flex-1 sm:flex-none px-4 py-2 rounded-full text-xs font-bold text-gray-400 hover:text-white transition-colors">ALL</button>
+</div>
+<!-- Export Button -->
+<button class="hidden sm:flex items-center gap-2 bg-surface-dark border border-surface-border hover:bg-surface-border/50 text-white px-5 py-2.5 rounded-full text-sm font-bold transition-all group whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] group-hover:text-primary transition-colors">download</span>
+                    Export Record
+                </button>
+</div>
+</div>
+<!-- KPI Summary Bar (Alloy Blend) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-dark border border-surface-border relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-white">verified</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Ironclad Consistency</p>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-bold text-white font-mono tracking-tight">87%</span>
+<span class="flex items-center text-xs font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded-full mb-1">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                            +2%
+                        </span>
+</div>
+</div>
+<div class="w-full bg-gray-800 h-1 mt-4 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[87%]"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-dark border border-surface-border relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-white">calendar_month</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Total Forge Days</p>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-bold text-white font-mono tracking-tight">214</span>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-4">Since Jan 01, 2023</p>
+</div>
+<!-- KPI 3 -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-dark border border-surface-border relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-white">grid_view</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Active Ingots</p>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-bold text-white font-mono tracking-tight">5</span>
+<span class="text-xs text-gray-400 mb-1">habits tracking</span>
+</div>
+</div>
+<div class="flex -space-x-2 mt-4">
+<!-- Tiny avatars for habits -->
+<div class="size-6 rounded-full bg-blue-500 flex items-center justify-center text-[10px] text-white font-bold border-2 border-surface-dark">R</div>
+<div class="size-6 rounded-full bg-purple-500 flex items-center justify-center text-[10px] text-white font-bold border-2 border-surface-dark">W</div>
+<div class="size-6 rounded-full bg-green-500 flex items-center justify-center text-[10px] text-white font-bold border-2 border-surface-dark">M</div>
+<div class="size-6 rounded-full bg-surface-border flex items-center justify-center text-[10px] text-white font-bold border-2 border-surface-dark">+2</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="flex flex-col justify-between p-5 rounded-2xl bg-surface-dark border border-surface-border relative overflow-hidden group hover:border-primary/30 transition-colors">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-white">local_fire_department</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Master Streak</p>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-bold text-primary font-mono tracking-tight">42</span>
+<span class="text-xs text-gray-400 mb-1">days straight</span>
+</div>
+</div>
+<p class="text-xs text-primary/80 mt-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Personal Best: 68 days
+                </p>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6 lg:gap-8">
+<!-- LEFT COLUMN: MACRO VIEW (Takes up 2/3 on large screens) -->
+<div class="xl:col-span-2 flex flex-col gap-6">
+<!-- Tempering Calendar (Heatmap) -->
+<div class="bg-surface-dark border border-surface-border rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h3 class="text-white text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_view_month</span>
+                            Annual Tempering Calendar
+                        </h3>
+<div class="flex gap-2 text-xs font-medium text-gray-500 items-center">
+<span>Less</span>
+<div class="flex gap-1">
+<div class="size-3 rounded-sm bg-[#2A2A2A]"></div>
+<div class="size-3 rounded-sm bg-[#5C3A18]"></div>
+<div class="size-3 rounded-sm bg-[#8C551F]"></div>
+<div class="size-3 rounded-sm bg-[#BF7326]"></div>
+<div class="size-3 rounded-sm bg-[#F59F0A]"></div>
+</div>
+<span>More</span>
+</div>
+</div>
+<!-- Heatmap Grid Simulation -->
+<div class="w-full overflow-x-auto pb-2">
+<div class="min-w-[700px] flex gap-1">
+<!-- Months Labels Row (Simplified) -->
+<div class="flex flex-col gap-1 text-[10px] text-gray-500 w-8 pt-6 font-mono">
+<span>Mon</span>
+<span>Wed</span>
+<span>Fri</span>
+</div>
+<div class="flex-1 grid grid-cols-[repeat(53,1fr)] gap-1">
+<!-- Generate a bunch of squares using grid -->
+<!-- We will just simulate the visual density here with a repeating pattern for the sake of the static HTML design -->
+<style>
+                                    .heat-box { aspect-ratio: 1/1; border-radius: 2px; }
+                                    .heat-0 { background-color: #262626; }
+                                    .heat-1 { background-color: #5C3A18; }
+                                    .heat-2 { background-color: #8C551F; }
+                                    .heat-3 { background-color: #BF7326; }
+                                    .heat-4 { background-color: #F59F0A; }
+                                </style>
+<!-- JS-free loop simulation via copy-paste for design effect -->
+<!-- Column 1 --> <div class="flex flex-col gap-1"><div class="heat-box heat-1"></div><div class="heat-box heat-2"></div><div class="heat-box heat-0"></div><div class="heat-box heat-4"></div><div class="heat-box heat-3"></div><div class="heat-box heat-2"></div><div class="heat-box heat-1"></div></div>
+<!-- Column 2 --> <div class="flex flex-col gap-1"><div class="heat-box heat-2"></div><div class="heat-box heat-3"></div><div class="heat-box heat-1"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-2"></div><div class="heat-box heat-0"></div></div>
+<!-- Column 3 --> <div class="flex flex-col gap-1"><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div><div class="heat-box heat-0"></div><div class="heat-box heat-2"></div><div class="heat-box heat-3"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div></div>
+<!-- Column 4 --> <div class="flex flex-col gap-1"><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-3"></div><div class="heat-box heat-2"></div><div class="heat-box heat-1"></div><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div></div>
+<!-- Column 5 --> <div class="flex flex-col gap-1"><div class="heat-box heat-2"></div><div class="heat-box heat-3"></div><div class="heat-box heat-4"></div><div class="heat-box heat-1"></div><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div><div class="heat-box heat-2"></div></div>
+<!-- Column 6 --> <div class="flex flex-col gap-1"><div class="heat-box heat-1"></div><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div><div class="heat-box heat-2"></div><div class="heat-box heat-3"></div><div class="heat-box heat-4"></div><div class="heat-box heat-3"></div></div>
+<!-- Column 7 --> <div class="flex flex-col gap-1"><div class="heat-box heat-3"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-2"></div><div class="heat-box heat-1"></div><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div></div>
+<!-- Column 8 --> <div class="flex flex-col gap-1"><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div><div class="heat-box heat-2"></div><div class="heat-box heat-3"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div></div>
+<!-- Column 9 --> <div class="flex flex-col gap-1"><div class="heat-box heat-4"></div><div class="heat-box heat-3"></div><div class="heat-box heat-2"></div><div class="heat-box heat-1"></div><div class="heat-box heat-0"></div><div class="heat-box heat-1"></div><div class="heat-box heat-2"></div></div>
+<!-- Column 10 --> <div class="flex flex-col gap-1"><div class="heat-box heat-2"></div><div class="heat-box heat-3"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-3"></div><div class="heat-box heat-2"></div><div class="heat-box heat-1"></div></div>
+<!-- Filler columns for visual effect -->
+<div class="col-span-12 opacity-50 flex items-center justify-center text-xs text-gray-600 tracking-widest font-mono border border-dashed border-gray-800 rounded">
+                                    DATA CONTINUES...
+                                </div>
+<div class="flex flex-col gap-1"><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div><div class="heat-box heat-4"></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bellows Momentum Graph -->
+<div class="bg-surface-dark border border-surface-border rounded-2xl p-6 flex flex-col gap-6 flex-1 min-h-[350px]">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">ssid_chart</span>
+                                Momentum Bellows
+                            </h3>
+<p class="text-sm text-gray-500 mt-1">Completion % vs Streak Length</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<span class="text-xs text-gray-400 font-medium">Daily Completion</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-secondary"></span>
+<span class="text-xs text-gray-400 font-medium">Streak Length</span>
+</div>
+</div>
+</div>
+<!-- Chart Container -->
+<div class="relative w-full h-full flex items-end gap-2 pb-6 pt-10 px-4 border-l border-b border-surface-border/50 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20 px-4 pb-6 pt-10">
+<div class="w-full h-px bg-gray-500 border-dashed"></div>
+<div class="w-full h-px bg-gray-500 border-dashed"></div>
+<div class="w-full h-px bg-gray-500 border-dashed"></div>
+<div class="w-full h-px bg-gray-500 border-dashed"></div>
+<div class="w-full h-px bg-gray-500 border-dashed"></div>
+</div>
+<!-- Data Points Visualization (CSS Only Approximation) -->
+<div class="absolute bottom-6 left-4 right-4 top-10 flex items-end justify-between">
+<!-- Simulated Line Chart via clip-path or gradient would be complex, using bars for simplicity in this pure HTML context but styled to look like data flow -->
+<!-- Streak Line (Teal) - SVG Overlay -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none">
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#f59f0a;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#f59f0a;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<!-- Orange Area -->
+<path d="M0,150 Q50,100 100,120 T200,80 T300,100 T400,40 T500,60 T600,20 L600,300 L0,300 Z" fill="url(#grad1)"></path>
+<!-- Orange Line -->
+<path d="M0,150 Q50,100 100,120 T200,80 T300,100 T400,40 T500,60 T600,20" fill="none" stroke="#f59f0a" stroke-width="3"></path>
+<!-- Teal Line -->
+<path d="M0,200 Q50,180 100,190 T200,160 T300,140 T400,100 T500,90 T600,80" fill="none" stroke="#14b8a6" stroke-dasharray="5,5" stroke-width="2"></path>
+<!-- Hover Indicator -->
+<line stroke="#fff" stroke-opacity="0.2" stroke-width="1" x1="400" x2="400" y1="0" y2="300"></line>
+<circle cx="400" cy="40" fill="#f59f0a" r="4" stroke="white" stroke-width="2"></circle>
+<circle cx="400" cy="100" fill="#14b8a6" r="4" stroke="white" stroke-width="2"></circle>
+</svg>
+<!-- Tooltip Simulation -->
+<div class="absolute left-[410px] top-[10px] bg-surface-dark border border-surface-border p-3 rounded-lg shadow-xl z-10 w-40">
+<p class="text-[10px] text-gray-400 mb-1">Aug 24, 2023</p>
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs text-white">Forged</span>
+<span class="text-xs font-bold text-primary">94%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs text-white">Streak</span>
+<span class="text-xs font-bold text-secondary">12d</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: MICRO & INSIGHT VIEW (Takes up 1/3) -->
+<div class="xl:col-span-1 flex flex-col gap-6">
+<!-- AI Insight Card -->
+<div class="bg-[#0f172a] rounded-2xl p-6 border border-secondary/20 glow-insight relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-3 mb-4">
+<div class="size-8 rounded-full bg-secondary/20 flex items-center justify-center text-secondary animate-pulse">
+<span class="material-symbols-outlined text-lg">auto_awesome</span>
+</div>
+<h3 class="text-secondary font-bold text-sm tracking-wide uppercase">Forge Master's Insight</h3>
+</div>
+<p class="text-white text-lg font-medium leading-relaxed mb-4">
+                        Your consistency drops by <span class="text-danger font-bold">40%</span> on Saturdays. Consider a lighter 'Ember Protocol' for weekends to maintain the streak without burnout.
+                    </p>
+<button class="w-full py-2 rounded-lg bg-secondary/10 hover:bg-secondary/20 text-secondary text-xs font-bold uppercase tracking-wider transition-colors border border-secondary/20 flex items-center justify-center gap-2">
+                        Deeper Analysis
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Habit Performance Leaderboard -->
+<div class="bg-surface-dark border border-surface-border rounded-2xl p-0 flex flex-col flex-1">
+<div class="p-6 border-b border-surface-border flex justify-between items-center">
+<h3 class="text-white text-lg font-bold">Ranked Ingots</h3>
+<button class="text-xs text-primary font-bold hover:underline">View All</button>
+</div>
+<div class="flex flex-col">
+<!-- Item 1 -->
+<div class="flex items-center p-4 border-b border-surface-border hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="font-bold text-gray-500 w-6 text-sm">01</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-white font-medium text-sm">Morning Run</span>
+<span class="text-primary font-bold text-sm">98%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-1 flex-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-orange-400 w-[98%]"></div>
+</div>
+<span class="text-[10px] text-gray-400 whitespace-nowrap">42d streak</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-600 group-hover:text-white ml-3 text-lg">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center p-4 border-b border-surface-border hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="font-bold text-gray-500 w-6 text-sm">02</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-white font-medium text-sm">Deep Work</span>
+<span class="text-primary font-bold text-sm">90%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-1 flex-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-orange-400 w-[90%]"></div>
+</div>
+<span class="text-[10px] text-gray-400 whitespace-nowrap">12d streak</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-600 group-hover:text-white ml-3 text-lg">chevron_right</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center p-4 border-b border-surface-border hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="font-bold text-gray-500 w-6 text-sm">03</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-white font-medium text-sm">Meditation</span>
+<span class="text-orange-300 font-bold text-sm">78%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-1 flex-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary/80 to-orange-400/80 w-[78%]"></div>
+</div>
+<span class="text-[10px] text-gray-400 whitespace-nowrap">4d streak</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-600 group-hover:text-white ml-3 text-lg">chevron_right</span>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center p-4 border-b border-surface-border hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="font-bold text-gray-500 w-6 text-sm">04</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<span class="text-white font-medium text-sm">Read 20m</span>
+<span class="text-gray-400 font-bold text-sm">65%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-1 flex-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-gray-600 w-[65%]"></div>
+</div>
+<span class="text-[10px] text-danger whitespace-nowrap font-medium">0d streak</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-600 group-hover:text-white ml-3 text-lg">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Shelf: Metallurgical Reports -->
+<div class="bg-surface-dark border border-surface-border rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<h3 class="text-white text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400">equalizer</span>
+                    Metallurgical Reports
+                </h3>
+<!-- Tabs -->
+<div class="flex bg-background-dark p-1 rounded-lg border border-surface-border">
+<button class="px-3 py-1.5 rounded-md bg-surface-dark shadow text-xs font-bold text-white">Category Success</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-bold text-gray-500 hover:text-white transition-colors">Time Efficiency</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-bold text-gray-500 hover:text-white transition-colors">Streak Dist.</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<!-- Chart Description -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<h4 class="text-gray-300 font-medium">Category Breakdown</h4>
+<p class="text-gray-500 text-sm">
+                            Your <span class="text-white font-bold">Physical</span> habits are performing <span class="text-primary font-bold">15% better</span> than your Creative habits.
+                            Consider rescheduling creative tasks to morning hours when your energy is higher.
+                        </p>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="bg-background-dark p-3 rounded-lg border border-surface-border">
+<p class="text-[10px] text-gray-500 uppercase font-bold">Best Category</p>
+<p class="text-white font-bold mt-1">Physical</p>
+<p class="text-primary text-xs">92% Success</p>
+</div>
+<div class="bg-background-dark p-3 rounded-lg border border-surface-border">
+<p class="text-[10px] text-gray-500 uppercase font-bold">Needs Polish</p>
+<p class="text-white font-bold mt-1">Creative</p>
+<p class="text-orange-300 text-xs">77% Success</p>
+</div>
+</div>
+</div>
+<!-- Simple Bar Chart Visualization -->
+<div class="flex flex-col gap-3">
+<!-- Bar 1 -->
+<div class="flex items-center gap-3">
+<span class="text-xs text-gray-400 w-16 text-right">Physical</span>
+<div class="flex-1 h-8 bg-background-dark rounded-md overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-primary w-[92%] rounded-r-md flex items-center justify-end px-2">
+<span class="text-[10px] font-bold text-background-dark">92%</span>
+</div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div class="flex items-center gap-3">
+<span class="text-xs text-gray-400 w-16 text-right">Mental</span>
+<div class="flex-1 h-8 bg-background-dark rounded-md overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-primary/80 w-[85%] rounded-r-md flex items-center justify-end px-2">
+<span class="text-[10px] font-bold text-background-dark">85%</span>
+</div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div class="flex items-center gap-3">
+<span class="text-xs text-gray-400 w-16 text-right">Creative</span>
+<div class="flex-1 h-8 bg-background-dark rounded-md overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-primary/60 w-[77%] rounded-r-md flex items-center justify-end px-2">
+<span class="text-[10px] font-bold text-background-dark">77%</span>
+</div>
+</div>
+</div>
+<!-- Bar 4 -->
+<div class="flex items-center gap-3">
+<span class="text-xs text-gray-400 w-16 text-right">Social</span>
+<div class="flex-1 h-8 bg-background-dark rounded-md overflow-hidden relative">
+<div class="absolute inset-y-0 left-0 bg-primary/40 w-[62%] rounded-r-md flex items-center justify-end px-2">
+<span class="text-[10px] font-bold text-white">62%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="flex justify-between items-center py-6 text-gray-600 text-xs border-t border-surface-border mt-4">
+<p>© 2023 Iron Days. Forge your destiny.</p>
+<div class="flex gap-4">
+<a class="hover:text-gray-400" href="#">Privacy</a>
+<a class="hover:text-gray-400" href="#">Terms</a>
+<a class="hover:text-gray-400" href="#">Support</a>
+</div>
+</footer>
+</div>
+</body></html>

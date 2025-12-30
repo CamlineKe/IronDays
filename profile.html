@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - Profile Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "primary-dark": "#b45309",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#1c1917", // Slightly darker/richer than the example's #221c10 for better contrast
+                        "surface-dark": "#292524",
+                        "surface-darker": "#0c0a09",
+                        "border-dark": "#44403c",
+                        "text-muted": "#a8a29e",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 15px rgba(245, 159, 10, 0.3)",
+                    },
+                    animation: {
+                        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dropdowns */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #292524;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #44403c;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #57534e;
+        }
+        
+        /* Toggle Switch Styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #f59f0a;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #f59f0a;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="w-full border-b border-border-dark bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary animate-pulse-slow">
+<span class="material-symbols-outlined text-3xl">local_fire_department</span>
+</div>
+<h1 class="text-white text-xl font-bold tracking-tight">Iron Days</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-text-muted text-sm font-medium hidden sm:block">Step 2 of 3</span>
+<div class="w-24 h-1 bg-surface-dark rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3 rounded-full"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-6 sm:p-12 relative overflow-hidden">
+<!-- Ambient Background Glows -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[128px] pointer-events-none"></div>
+<div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-orange-900/10 rounded-full blur-[96px] pointer-events-none"></div>
+<div class="w-full max-w-[600px] z-10">
+<!-- Header Section -->
+<div class="mb-10 text-center sm:text-left">
+<h2 class="text-4xl sm:text-5xl font-bold text-white mb-3 tracking-tight">Temper Your Setup</h2>
+<p class="text-text-muted text-lg font-light">Configure your environment for maximum discipline.</p>
+</div>
+<form class="space-y-8" onsubmit="event.preventDefault();">
+<!-- Timezone Field -->
+<div class="space-y-3">
+<label class="block text-white text-sm font-semibold tracking-wide uppercase opacity-90">
+                        Set Your Forge's Clock
+                    </label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-text-muted group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<select class="block w-full pl-12 pr-10 py-4 bg-surface-dark border border-border-dark rounded-xl text-white placeholder-text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-glow transition-all duration-300 appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select your timezone...</option>
+<option value="utc-8">Pacific Time (US &amp; Canada) (GMT-8:00)</option>
+<option value="utc-5">Eastern Time (US &amp; Canada) (GMT-5:00)</option>
+<option value="utc+0">London (GMT+0:00)</option>
+<option value="utc+1">Paris (GMT+1:00)</option>
+<option value="utc+9">Tokyo (GMT+9:00)</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Daily Forge Time (Segmented Buttons) -->
+<div class="space-y-3">
+<label class="block text-white text-sm font-semibold tracking-wide uppercase opacity-90">
+                        When should we stoke your fire?
+                    </label>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-1 bg-surface-darker/50 border border-border-dark rounded-xl">
+<!-- Option 1 -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="forge-time" type="radio" value="morning"/>
+<div class="flex flex-col items-center justify-center py-4 px-2 rounded-lg transition-all duration-200 peer-checked:bg-surface-dark peer-checked:text-primary peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-border-dark text-text-muted hover:text-white">
+<span class="material-symbols-outlined mb-1">wb_twilight</span>
+<span class="text-sm font-medium">Morning</span>
+<span class="text-xs opacity-60">06:00 AM</span>
+</div>
+</label>
+<!-- Option 2 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="forge-time" type="radio" value="evening"/>
+<div class="flex flex-col items-center justify-center py-4 px-2 rounded-lg transition-all duration-200 peer-checked:bg-surface-dark peer-checked:text-primary peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-border-dark text-text-muted hover:text-white">
+<span class="material-symbols-outlined mb-1">dark_mode</span>
+<span class="text-sm font-medium">Evening</span>
+<span class="text-xs opacity-60">08:00 PM</span>
+</div>
+</label>
+<!-- Option 3 -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="forge-time" type="radio" value="custom"/>
+<div class="flex flex-col items-center justify-center py-4 px-2 rounded-lg transition-all duration-200 peer-checked:bg-surface-dark peer-checked:text-primary peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-border-dark text-text-muted hover:text-white">
+<span class="material-symbols-outlined mb-1">edit_calendar</span>
+<span class="text-sm font-medium">Custom</span>
+<span class="text-xs opacity-60">Set time</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Notifications Toggles -->
+<div class="space-y-4 pt-2">
+<label class="block text-white text-sm font-semibold tracking-wide uppercase opacity-90 mb-4">
+                        Notifications
+                    </label>
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-dark border border-border-dark rounded-xl transition-colors hover:border-gray-600">
+<div class="flex items-start gap-3">
+<div class="p-2 bg-surface-darker rounded-lg text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h3 class="text-white font-medium">Streak Alerts</h3>
+<p class="text-text-muted text-sm mt-0.5">Get notified before you break a streak.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-darker peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-dark border border-border-dark rounded-xl transition-colors hover:border-gray-600">
+<div class="flex items-start gap-3">
+<div class="p-2 bg-surface-darker rounded-lg text-primary">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div>
+<h3 class="text-white font-medium">Daily Nudge</h3>
+<p class="text-text-muted text-sm mt-0.5">A gentle reminder to check your forge.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-darker peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-6 space-y-4 flex flex-col items-center">
+<button class="w-full py-4 px-6 bg-primary hover:bg-primary-dark text-white font-bold text-lg rounded-xl shadow-glow transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined group-hover:animate-pulse">local_fire_department</span>
+                        Fire Up the Forge
+                    </button>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors border-b border-transparent hover:border-white pb-0.5" href="#">
+                        Skip, I'll do this later
+                    </a>
+</div>
+</form>
+</div>
+</main>
+<!-- Visual Polish: Decorative elements on edges -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+</body></html>

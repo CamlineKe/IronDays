@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "primary-dark": "#b47506",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#231c10",
+                        "surface-dark": "#2d2415",
+                        "surface-highlight": "#3a2f1d",
+                        "accent-green": "#4ade80",
+                        "accent-red": "#ef4444",
+                        "accent-teal": "#2dd4bf",
+                        "text-muted": "#ccb58f",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                        "ai": ["Space Grotesk", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .checkbox-round {
+            appearance: none;
+            background-color: transparent;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.5em;
+            height: 1.5em;
+            border: 2px solid #695430;
+            border-radius: 50%;
+            display: grid;
+            place-content: center;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .checkbox-round::before {
+            content: "";
+            width: 0.85em;
+            height: 0.85em;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em #f59f0a;
+        }
+
+        .checkbox-round:checked {
+            border-color: #f59f0a;
+        }
+
+        .checkbox-round:checked::before {
+            transform: scale(1);
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #231c10; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #493b22; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #695430; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col font-display overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="w-full border-b border-[#493b22] bg-[#231c10] sticky top-0 z-50">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<!-- Logo & Date -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">local_fire_department</span>
+<h1 class="text-xl font-bold tracking-tight text-white uppercase">Iron Days</h1>
+</div>
+<div class="hidden md:block w-px h-6 bg-[#493b22]"></div>
+<p class="hidden md:block text-text-muted text-sm font-medium">October 24, 2023</p>
+</div>
+<!-- User Controls -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-text-muted hover:text-white hover:bg-[#3a2f1d] rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center gap-2 bg-[#3a2f1d] hover:bg-[#493b22] pl-1 pr-3 py-1 rounded-full transition-colors border border-[#493b22]">
+<div class="bg-center bg-cover h-8 w-8 rounded-full" data-alt="Portrait of a user with a determined look" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAM1QDLBTQzAFUonMi1imn3PqbeIMUYVFycdHmGwwlgxVwcpAhTjYKocaJYP5ZftQA8m0S0oMncb8S5NXjX1ghteZAHkdml5Vun_fvRdK3W0z7j5TaYKUHRrZudGKzK9Ux1dPUpYWlrM_jsqmZMgqjPRPq12OnaAZZqX61XpQo7PztUXux5MtdyjVcekRvgAnO-78nD8T6hg8z9rPmGUn-onIi3CK7y-9B-myXnzQTZ6N3PEMNcHAgxQ5DxkVGqs9E-UN1GUjqZDW8");'></div>
+<span class="text-sm font-bold text-white">Alex Forge</span>
+<span class="material-symbols-outlined text-base">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 h-full">
+<!-- LEFT COLUMN: Today's Forge (Primary) -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Header Section -->
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-bold text-white tracking-tight">Today's Forge</h2>
+<p class="text-text-muted text-base">Hammer out your destiny, one habit at a time.</p>
+</div>
+<!-- Progress Bar Card -->
+<div class="bg-surface-dark border border-[#493b22] rounded-lg p-6 shadow-lg">
+<div class="flex justify-between items-end mb-3">
+<div>
+<p class="text-text-muted text-sm font-medium uppercase tracking-wider mb-1">Daily Completion</p>
+<p class="text-2xl font-bold text-white">4/6 <span class="text-text-muted text-lg font-normal">Habits Forged</span></p>
+</div>
+<p class="text-primary text-xl font-bold font-mono">66%</p>
+</div>
+<div class="w-full bg-[#3a2f1d] rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-3 rounded-full transition-all duration-500 ease-out shadow-[0_0_10px_rgba(245,159,10,0.5)]" style="width: 66%"></div>
+</div>
+</div>
+<!-- Habits List -->
+<div class="flex flex-col gap-4">
+<h3 class="text-white text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">arrow_upward</span>
+                        Build Habits
+                    </h3>
+<!-- Habit Item 1 -->
+<div class="group relative flex items-center justify-between bg-surface-dark hover:bg-surface-highlight border border-[#493b22] hover:border-primary/50 p-4 rounded-lg transition-all duration-200">
+<div class="flex items-center gap-5">
+<input checked="" class="checkbox-round" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-white text-lg font-medium group-hover:text-primary transition-colors">Morning Run (5km)</span>
+<div class="flex items-center gap-2 text-sm text-text-muted">
+<span class="px-2 py-0.5 rounded-full bg-accent-green/10 text-accent-green text-xs font-bold uppercase tracking-wide">Health</span>
+<span>•</span>
+<span class="flex items-center gap-1 font-mono text-xs"><span class="material-symbols-outlined text-[14px]">local_fire_department</span> 12 Day Streak</span>
+</div>
+</div>
+</div>
+<div class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Habit Item 2 -->
+<div class="group relative flex items-center justify-between bg-surface-dark hover:bg-surface-highlight border border-[#493b22] hover:border-primary/50 p-4 rounded-lg transition-all duration-200">
+<div class="flex items-center gap-5">
+<input checked="" class="checkbox-round" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-white text-lg font-medium group-hover:text-primary transition-colors">Deep Work (2 hrs)</span>
+<div class="flex items-center gap-2 text-sm text-text-muted">
+<span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wide">Career</span>
+<span>•</span>
+<span class="flex items-center gap-1 font-mono text-xs"><span class="material-symbols-outlined text-[14px]">local_fire_department</span> 4 Day Streak</span>
+</div>
+</div>
+</div>
+<div class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Habit Item 3 -->
+<div class="group relative flex items-center justify-between bg-surface-dark hover:bg-surface-highlight border border-[#493b22] hover:border-primary/50 p-4 rounded-lg transition-all duration-200">
+<div class="flex items-center gap-5">
+<input class="checkbox-round" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-white text-lg font-medium group-hover:text-primary transition-colors">Read "Stoic Daily"</span>
+<div class="flex items-center gap-2 text-sm text-text-muted">
+<span class="px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wide">Mind</span>
+<span>•</span>
+<span class="flex items-center gap-1 font-mono text-xs text-text-muted/50"><span class="material-symbols-outlined text-[14px]">local_fire_department</span> 0 Day Streak</span>
+</div>
+</div>
+</div>
+<div class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<h3 class="text-white text-lg font-bold flex items-center gap-2 mt-4">
+<span class="material-symbols-outlined text-accent-red">arrow_downward</span>
+                        Break Habits
+                    </h3>
+<!-- Habit Item 4 (Break) -->
+<div class="group relative flex items-center justify-between bg-surface-dark hover:bg-surface-highlight border border-[#493b22] hover:border-accent-red/50 p-4 rounded-lg transition-all duration-200">
+<div class="flex items-center gap-5">
+<input checked="" class="checkbox-round" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-white text-lg font-medium group-hover:text-accent-red transition-colors">No Sugar</span>
+<div class="flex items-center gap-2 text-sm text-text-muted">
+<span class="px-2 py-0.5 rounded-full bg-accent-red/10 text-accent-red text-xs font-bold uppercase tracking-wide">Diet</span>
+<span>•</span>
+<span class="flex items-center gap-1 font-mono text-xs"><span class="material-symbols-outlined text-[14px]">local_fire_department</span> 21 Day Streak</span>
+</div>
+</div>
+</div>
+<div class="text-accent-red opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+<!-- Habit Item 5 (Break) -->
+<div class="group relative flex items-center justify-between bg-surface-dark hover:bg-surface-highlight border border-[#493b22] hover:border-accent-red/50 p-4 rounded-lg transition-all duration-200">
+<div class="flex items-center gap-5">
+<input class="checkbox-round" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-white text-lg font-medium group-hover:text-accent-red transition-colors">Limit Social Media (30m)</span>
+<div class="flex items-center gap-2 text-sm text-text-muted">
+<span class="px-2 py-0.5 rounded-full bg-accent-red/10 text-accent-red text-xs font-bold uppercase tracking-wide">Focus</span>
+<span>•</span>
+<span class="flex items-center gap-1 font-mono text-xs text-text-muted/50"><span class="material-symbols-outlined text-[14px]">local_fire_department</span> 1 Day Streak</span>
+</div>
+</div>
+</div>
+<div class="text-accent-red opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: The Foundry (Sidebar) -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Iron Will Score -->
+<div class="bg-[#2d2415] border border-[#493b22] rounded-lg p-6 flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10 text-center">
+<h3 class="text-text-muted text-sm font-bold uppercase tracking-widest mb-4">Iron Will Score</h3>
+<div class="relative w-40 h-40 flex items-center justify-center">
+<!-- Circular Progress SVG -->
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="#3a2f1d" stroke-width="12"></circle>
+<circle class="drop-shadow-[0_0_8px_rgba(245,159,10,0.6)]" cx="80" cy="80" fill="transparent" r="70" stroke="#f59f0a" stroke-dasharray="440" stroke-dashoffset="70" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-4xl font-black text-white font-mono">84</span>
+<span class="text-xs text-text-muted uppercase">/ 100</span>
+</div>
+</div>
+<p class="text-sm text-primary mt-4 font-medium flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> Top 5% of users
+                        </p>
+</div>
+</div>
+<!-- The AI Anvil -->
+<div class="bg-[#1f2937] border border-accent-teal/30 rounded-lg p-5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3 opacity-20">
+<span class="material-symbols-outlined text-accent-teal text-5xl">smart_toy</span>
+</div>
+<h3 class="text-accent-teal text-sm font-bold uppercase tracking-widest mb-3 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-accent-teal animate-pulse"></span>
+                        The AI Anvil
+                    </h3>
+<div class="bg-[#111827]/50 rounded p-3 mb-3 border border-accent-teal/10">
+<p class="text-gray-300 text-sm italic font-ai leading-relaxed">
+                            "The steel is hot. Focus on your deep work session today before noon. Your consistency this week has forged a strong foundation."
+                        </p>
+</div>
+<div class="relative">
+<input class="w-full bg-[#111827] text-white text-sm rounded-full py-2 pl-4 pr-10 border border-[#374151] focus:border-accent-teal focus:ring-0 placeholder-gray-500" placeholder="Ask for guidance..." type="text"/>
+<button class="absolute right-1 top-1 p-1 bg-accent-teal/20 hover:bg-accent-teal/40 rounded-full text-accent-teal transition-colors">
+<span class="material-symbols-outlined text-lg">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- Quick Forge Actions -->
+<div class="bg-surface-dark border border-[#493b22] rounded-lg p-5">
+<h3 class="text-text-muted text-sm font-bold uppercase tracking-widest mb-4">Quick Forge</h3>
+<div class="grid grid-cols-4 gap-2">
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-12 h-12 rounded-full bg-[#3a2f1d] border border-[#493b22] flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all text-text-muted shadow-md">
+<span class="material-symbols-outlined">add</span>
+</div>
+<span class="text-[10px] text-text-muted uppercase font-bold">Add</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-12 h-12 rounded-full bg-[#3a2f1d] border border-[#493b22] flex items-center justify-center group-hover:bg-accent-teal group-hover:text-[#111827] group-hover:border-accent-teal transition-all text-text-muted shadow-md">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<span class="text-[10px] text-text-muted uppercase font-bold">Journal</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-12 h-12 rounded-full bg-[#3a2f1d] border border-[#493b22] flex items-center justify-center group-hover:bg-accent-red group-hover:text-white group-hover:border-accent-red transition-all text-text-muted shadow-md">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<span class="text-[10px] text-text-muted uppercase font-bold">Fail</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="w-12 h-12 rounded-full bg-[#3a2f1d] border border-[#493b22] flex items-center justify-center group-hover:bg-white group-hover:text-black group-hover:border-white transition-all text-text-muted shadow-md">
+<span class="material-symbols-outlined">insights</span>
+</div>
+<span class="text-[10px] text-text-muted uppercase font-bold">Stats</span>
+</button>
+</div>
+</div>
+<!-- Active Streaks Compact -->
+<div class="bg-surface-dark border border-[#493b22] rounded-lg p-5">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-text-muted text-sm font-bold uppercase tracking-widest">Active Streaks</h3>
+<span class="text-xs text-primary font-bold cursor-pointer hover:underline">View All</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-[#3a2f1d] p-1.5 rounded-lg text-accent-red">
+<span class="material-symbols-outlined text-lg">block</span>
+</div>
+<span class="text-sm font-medium text-white">No Sugar</span>
+</div>
+<span class="font-mono text-sm text-primary font-bold">21d</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-[#3a2f1d] p-1.5 rounded-lg text-accent-green">
+<span class="material-symbols-outlined text-lg">directions_run</span>
+</div>
+<span class="text-sm font-medium text-white">Morning Run</span>
+</div>
+<span class="font-mono text-sm text-primary font-bold">12d</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-[#3a2f1d] p-1.5 rounded-lg text-blue-400">
+<span class="material-symbols-outlined text-lg">work</span>
+</div>
+<span class="text-sm font-medium text-white">Deep Work</span>
+</div>
+<span class="font-mono text-sm text-primary font-bold">4d</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+        // Simple JS to toggle checkbox state visually for the demo (since no react)
+        document.querySelectorAll('.checkbox-round').forEach(box => {
+            box.addEventListener('change', function() {
+                // In a real app, this would trigger state update
+                // Here we just let the CSS handle the visual change
+            });
+        });
+    </script>
+</body></html>

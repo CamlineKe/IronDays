@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - Hall of Tempered Steel</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@100..900&amp;family=Poppins:wght@400;600&amp;family=Roboto+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "primary-dim": "#b45309",
+                        "cool-teal": "#14b8a6",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#181511", 
+                        "surface-dark": "#221c10",
+                        "metal-dark": "#393328",
+                        "metal-light": "#544b3b",
+                        "text-muted": "#baaf9c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "monument": ["Bebas Neue", "sans-serif"],
+                        "subtle": ["Space Grotesk", "sans-serif"],
+                        "data": ["Roboto Mono", "monospace"],
+                        "heading": ["Poppins", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'inner-lg': 'inset 0 2px 4px 0 rgb(0 0 0 / 0.5)',
+                        'niche': 'inset 0 10px 15px -3px rgb(0 0 0 / 0.7), inset 0 4px 6px -2px rgb(0 0 0 / 0.5), 0 4px 6px -1px rgb(255 255 255 / 0.05)',
+                        'glow': '0 0 15px rgba(245, 159, 10, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for the dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #181511; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #393328; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #544b3b; 
+        }
+
+        /* Striated background pattern */
+        .striated-bg {
+            background-image: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.02) 1px, 
+                transparent 1px
+            );
+            background-size: 40px 100%;
+        }
+
+        /* Niche lighting effect */
+        .niche-light {
+            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
+        }
+        
+        .artifact-hover:hover .artifact-icon {
+            filter: drop-shadow(0 0 8px #f59f0a);
+            color: #f59f0a;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display overflow-hidden h-screen flex flex-col selection:bg-primary selection:text-white">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-[#393328] px-6 py-3 bg-[#181511] z-20 relative">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined !text-[28px]">landscape</span>
+</div>
+<h2 class="text-white text-xl font-monument tracking-wide uppercase">Iron Days</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-6">
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="#">Forge</a>
+<a class="text-white text-sm font-medium border-b-2 border-primary pb-0.5" href="#">Archive</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="#">Settings</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="#">Profile</a>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-metal-dark hover:bg-metal-light text-white text-xs font-bold uppercase tracking-wider transition-colors border border-metal-light">
+                Log Out
+            </button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex overflow-hidden relative striated-bg">
+<!-- Left Zone: The Archivist's Tools (Filter & Search) -->
+<aside class="w-1/4 min-w-[300px] max-w-[400px] flex flex-col border-r border-[#393328] bg-[#1a1713] relative z-10">
+<div class="p-6 flex flex-col h-full gap-8 overflow-y-auto">
+<!-- Search -->
+<div>
+<h3 class="text-text-muted text-xs font-bold uppercase tracking-widest mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">manage_search</span>
+                        The Archivist's Tools
+                    </h3>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-muted group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full p-4 pl-10 text-sm text-white border border-[#393328] rounded-lg bg-[#221c10] focus:ring-1 focus:ring-primary focus:border-primary placeholder-text-muted/50 font-data" placeholder="Search by name or era..." type="text"/>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-col gap-6">
+<h3 class="text-text-muted text-xs font-bold uppercase tracking-widest border-b border-[#393328] pb-2">
+                        The Curator's Filters
+                    </h3>
+<!-- Status Toggle -->
+<div class="flex flex-col gap-3">
+<label class="text-sm font-medium text-white">Status</label>
+<div class="flex bg-[#221c10] p-1 rounded-lg border border-[#393328]">
+<button class="flex-1 py-2 px-3 rounded text-xs font-bold uppercase bg-metal-light text-white shadow-sm">Tempered</button>
+<button class="flex-1 py-2 px-3 rounded text-xs font-bold uppercase text-text-muted hover:text-white transition-colors">Completed</button>
+</div>
+</div>
+<!-- Category List -->
+<div class="flex flex-col gap-3">
+<label class="text-sm font-medium text-white">Category</label>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#221c10] cursor-pointer group transition-colors">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary">fitness_center</span>
+<span class="text-sm text-text-muted group-hover:text-white">Strength &amp; Vitality</span>
+<input checked="" class="ml-auto rounded border-metal-light bg-transparent text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#221c10] cursor-pointer group transition-colors">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary">menu_book</span>
+<span class="text-sm text-text-muted group-hover:text-white">Wisdom &amp; Study</span>
+<input class="ml-auto rounded border-metal-light bg-transparent text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</label>
+<label class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#221c10] cursor-pointer group transition-colors">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary">savings</span>
+<span class="text-sm text-text-muted group-hover:text-white">Wealth &amp; Resource</span>
+<input class="ml-auto rounded border-metal-light bg-transparent text-primary focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Era Slider -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<label class="text-sm font-medium text-white">Era</label>
+<span class="text-xs font-data text-primary">2021 - 2024</span>
+</div>
+<div class="relative h-2 bg-[#221c10] rounded-full">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full w-3/4 opacity-50"></div>
+<div class="absolute top-1/2 -translate-y-1/2 left-3/4 w-4 h-4 bg-white rounded-full border-2 border-primary shadow cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+<div class="flex justify-between text-[10px] text-text-muted font-data uppercase">
+<span>Origins</span>
+<span>Present</span>
+</div>
+</div>
+</div>
+<!-- Archive Stats -->
+<div class="mt-auto pt-6 border-t border-[#393328] opacity-60">
+<h4 class="text-[10px] font-data text-primary mb-3 uppercase tracking-widest">Archive Statistics</h4>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-2xl font-monument text-white">42</p>
+<p class="text-[10px] text-text-muted uppercase">Total Artifacts</p>
+</div>
+<div>
+<p class="text-2xl font-monument text-white">890</p>
+<p class="text-[10px] text-text-muted uppercase">Days Forged</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Zone: The Reliquary Display (Main Content) -->
+<section class="flex-1 flex flex-col min-w-0 bg-[#14110d] relative">
+<!-- Decorative overlay for atmosphere -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.03)_0%,_transparent_50%)]"></div>
+<!-- Page Heading -->
+<div class="px-10 py-8 border-b border-[#393328] bg-[#181511]/80 backdrop-blur-sm sticky top-0 z-10">
+<h1 class="text-5xl md:text-6xl font-monument text-white tracking-wide bg-clip-text text-transparent bg-gradient-to-b from-white to-[#baaf9c]">
+                    Hall of Tempered Steel
+                </h1>
+<p class="text-text-muted font-subtle text-lg mt-2 font-light tracking-wide max-w-2xl">
+                    Ingots retired, chains shed, tools laid to rest. Their history remains.
+                </p>
+</div>
+<!-- Artifact Grid -->
+<div class="flex-1 overflow-y-auto p-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-8 pb-20">
+<!-- Artifact Item 1 (Selected) -->
+<div class="group artifact-hover relative flex flex-col items-center bg-[#1c1915] rounded-t-full rounded-b-lg border border-[#393328] shadow-niche overflow-hidden transition-all duration-300 ring-2 ring-primary ring-offset-2 ring-offset-[#181511]">
+<!-- Spotlight effect -->
+<div class="absolute top-0 left-0 w-full h-1/2 niche-light opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<div class="relative h-48 w-full flex items-center justify-center pt-8">
+<span class="material-symbols-outlined text-8xl text-[#544b3b] artifact-icon transition-colors duration-500">
+                                directions_run
+                            </span>
+</div>
+<div class="w-full bg-gradient-to-b from-[#2a241d] to-[#1c1915] border-t border-[#393328] p-4 flex flex-col items-center text-center relative z-10">
+<!-- Plaque Bolts -->
+<div class="absolute top-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute top-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<h3 class="text-white font-heading font-semibold text-lg tracking-tight mb-1">Morning Sprint</h3>
+<div class="font-data text-xs text-text-muted mb-2">Jan 23 — Mar 23</div>
+<div class="inline-flex items-center gap-1 bg-[#181511] px-2 py-0.5 rounded text-[10px] text-primary font-bold uppercase tracking-wide border border-[#393328]">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+                                Final Streak: 45
+                            </div>
+</div>
+<!-- Hover Action -->
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary hover:bg-white hover:text-primary text-black font-bold py-2 px-6 rounded-full uppercase tracking-wider text-sm transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+                                Inspect
+                            </button>
+</div>
+</div>
+<!-- Artifact Item 2 -->
+<div class="group artifact-hover relative flex flex-col items-center bg-[#1c1915] rounded-t-full rounded-b-lg border border-[#393328] shadow-niche overflow-hidden transition-all duration-300 hover:border-primary/30">
+<div class="absolute top-0 left-0 w-full h-1/2 niche-light opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<div class="relative h-48 w-full flex items-center justify-center pt-8">
+<span class="material-symbols-outlined text-8xl text-[#544b3b] artifact-icon transition-colors duration-500">
+                                self_improvement
+                            </span>
+</div>
+<div class="w-full bg-gradient-to-b from-[#2a241d] to-[#1c1915] border-t border-[#393328] p-4 flex flex-col items-center text-center relative z-10">
+<!-- Plaque Bolts -->
+<div class="absolute top-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute top-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<h3 class="text-white/70 font-heading font-semibold text-lg tracking-tight mb-1">Meditation 10m</h3>
+<div class="font-data text-xs text-text-muted mb-2">Feb 22 — Dec 22</div>
+<div class="inline-flex items-center gap-1 bg-[#181511] px-2 py-0.5 rounded text-[10px] text-text-muted font-bold uppercase tracking-wide border border-[#393328]">
+<span class="material-symbols-outlined text-sm">trophy</span>
+                                Completed
+                            </div>
+</div>
+<!-- Hover Action -->
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary hover:bg-white hover:text-primary text-black font-bold py-2 px-6 rounded-full uppercase tracking-wider text-sm transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+                                Inspect
+                            </button>
+</div>
+</div>
+<!-- Artifact Item 3 -->
+<div class="group artifact-hover relative flex flex-col items-center bg-[#1c1915] rounded-t-full rounded-b-lg border border-[#393328] shadow-niche overflow-hidden transition-all duration-300 hover:border-primary/30">
+<div class="absolute top-0 left-0 w-full h-1/2 niche-light opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<div class="relative h-48 w-full flex items-center justify-center pt-8">
+<span class="material-symbols-outlined text-8xl text-[#544b3b] artifact-icon transition-colors duration-500">
+                                language
+                            </span>
+</div>
+<div class="w-full bg-gradient-to-b from-[#2a241d] to-[#1c1915] border-t border-[#393328] p-4 flex flex-col items-center text-center relative z-10">
+<!-- Plaque Bolts -->
+<div class="absolute top-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute top-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<h3 class="text-white/70 font-heading font-semibold text-lg tracking-tight mb-1">Learn Spanish</h3>
+<div class="font-data text-xs text-text-muted mb-2">Jun 23 — Aug 23</div>
+<div class="inline-flex items-center gap-1 bg-[#181511] px-2 py-0.5 rounded text-[10px] text-text-muted font-bold uppercase tracking-wide border border-[#393328]">
+<span class="material-symbols-outlined text-sm">sentiment_dissatisfied</span>
+                                Abandoned
+                            </div>
+</div>
+<!-- Hover Action -->
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary hover:bg-white hover:text-primary text-black font-bold py-2 px-6 rounded-full uppercase tracking-wider text-sm transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+                                Inspect
+                            </button>
+</div>
+</div>
+<!-- Artifact Item 4 -->
+<div class="group artifact-hover relative flex flex-col items-center bg-[#1c1915] rounded-t-full rounded-b-lg border border-[#393328] shadow-niche overflow-hidden transition-all duration-300 hover:border-primary/30">
+<div class="absolute top-0 left-0 w-full h-1/2 niche-light opacity-50 group-hover:opacity-80 transition-opacity"></div>
+<div class="relative h-48 w-full flex items-center justify-center pt-8">
+<span class="material-symbols-outlined text-8xl text-[#544b3b] artifact-icon transition-colors duration-500">
+                                water_drop
+                            </span>
+</div>
+<div class="w-full bg-gradient-to-b from-[#2a241d] to-[#1c1915] border-t border-[#393328] p-4 flex flex-col items-center text-center relative z-10">
+<!-- Plaque Bolts -->
+<div class="absolute top-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute top-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 left-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<div class="absolute bottom-2 right-2 size-1.5 rounded-full bg-[#181511] shadow-inner"></div>
+<h3 class="text-white/70 font-heading font-semibold text-lg tracking-tight mb-1">Hydration Lvl 1</h3>
+<div class="font-data text-xs text-text-muted mb-2">Jan 23 — Feb 23</div>
+<div class="inline-flex items-center gap-1 bg-[#181511] px-2 py-0.5 rounded text-[10px] text-text-muted font-bold uppercase tracking-wide border border-[#393328]">
+<span class="material-symbols-outlined text-sm">trophy</span>
+                                Completed
+                            </div>
+</div>
+<!-- Hover Action -->
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<button class="bg-primary hover:bg-white hover:text-primary text-black font-bold py-2 px-6 rounded-full uppercase tracking-wider text-sm transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+                                Inspect
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Zone: The Artifact Ledger (Inspection Panel) -->
+<aside class="w-1/4 min-w-[320px] max-w-[420px] bg-[#1a1713] border-l border-[#393328] flex flex-col relative shadow-2xl z-20">
+<!-- Header with Close Button -->
+<div class="flex items-center justify-between p-6 border-b border-[#393328] bg-[#221c10]">
+<h2 class="text-xl font-monument text-white tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+                    Artifact Ledger
+                </h2>
+<button class="text-text-muted hover:text-white transition-colors" title="Seal the Ledger">
+<span class="material-symbols-outlined">close_fullscreen</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+<!-- Selected Artifact Info -->
+<div class="flex flex-col items-center pb-6 border-b border-[#393328] border-dashed">
+<div class="size-20 rounded-full bg-[#221c10] border-2 border-[#393328] flex items-center justify-center mb-4 shadow-niche">
+<span class="material-symbols-outlined text-4xl text-primary">directions_run</span>
+</div>
+<h3 class="text-2xl font-heading font-semibold text-white mb-1">Morning Sprint</h3>
+<div class="font-data text-xs text-primary bg-primary/10 px-3 py-1 rounded border border-primary/20">
+                        Status: Tempered (Active Archive)
+                    </div>
+</div>
+<!-- Stats: Heatmap Mini -->
+<div class="flex flex-col gap-2">
+<h4 class="text-xs font-bold uppercase tracking-widest text-text-muted mb-2">Forging History</h4>
+<div class="bg-[#221c10] p-4 rounded-lg border border-[#393328]">
+<!-- Abstract Heatmap representation -->
+<div class="grid grid-cols-7 gap-1 h-24 mb-2">
+<!-- Just creating a pattern of div boxes -->
+<div class="bg-primary/20 rounded-sm"></div> <div class="bg-primary/40 rounded-sm"></div> <div class="bg-primary rounded-sm"></div> <div class="bg-primary/80 rounded-sm"></div> <div class="bg-primary/60 rounded-sm"></div> <div class="bg-primary/20 rounded-sm"></div> <div class="bg-primary/10 rounded-sm"></div>
+<div class="bg-primary/30 rounded-sm"></div> <div class="bg-primary/50 rounded-sm"></div> <div class="bg-primary/90 rounded-sm"></div> <div class="bg-primary rounded-sm"></div> <div class="bg-primary/40 rounded-sm"></div> <div class="bg-primary/20 rounded-sm"></div> <div class="bg-primary/10 rounded-sm"></div>
+<div class="bg-primary/10 rounded-sm"></div> <div class="bg-primary/20 rounded-sm"></div> <div class="bg-primary/60 rounded-sm"></div> <div class="bg-primary/80 rounded-sm"></div> <div class="bg-primary/90 rounded-sm"></div> <div class="bg-primary/50 rounded-sm"></div> <div class="bg-primary/30 rounded-sm"></div>
+<div class="bg-primary/50 rounded-sm"></div> <div class="bg-primary/70 rounded-sm"></div> <div class="bg-primary rounded-sm"></div> <div class="bg-primary/90 rounded-sm"></div> <div class="bg-primary/60 rounded-sm"></div> <div class="bg-primary/40 rounded-sm"></div> <div class="bg-primary/20 rounded-sm"></div>
+</div>
+<div class="flex justify-between text-[10px] font-data text-text-muted">
+<span>Jan 15</span>
+<span>Consistency: 82%</span>
+<span>Mar 01</span>
+</div>
+</div>
+</div>
+<!-- Final Notes -->
+<div class="flex flex-col gap-2">
+<h4 class="text-xs font-bold uppercase tracking-widest text-text-muted mb-2">Scribe's Notes</h4>
+<div class="bg-[#221c10] p-4 rounded-lg border border-[#393328] relative">
+<span class="absolute top-2 right-2 material-symbols-outlined text-text-muted text-sm opacity-50">format_quote</span>
+<p class="text-sm text-white/80 font-subtle italic leading-relaxed">
+                            "The early cold was the hardest part. Once the shoes were on, the battle was won. Retired due to knee injury, pivoting to swimming."
+                        </p>
+</div>
+</div>
+<!-- The Crucible (Action Panel) -->
+<div class="mt-auto pt-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">construction</span>
+                        The Crucible
+                    </h4>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 px-4 bg-primary hover:bg-primary-dim text-[#181511] font-bold uppercase tracking-wider rounded-lg shadow-lg flex items-center justify-center gap-2 transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">recycling</span>
+                            Return to Forge
+                        </button>
+<button class="w-full py-3 px-4 bg-[#221c10] border border-cool-teal/30 hover:bg-cool-teal/10 text-cool-teal font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all hover:shadow-[0_0_10px_rgba(20,184,166,0.2)]">
+<span class="material-symbols-outlined text-sm">science</span>
+                            Melt Down for Parts
+                        </button>
+</div>
+<p class="text-[10px] text-text-muted text-center mt-4 font-data opacity-60">
+                        Warning: Melting down is irreversible.
+                    </p>
+</div>
+</div>
+</aside>
+</main>
+</body></html>

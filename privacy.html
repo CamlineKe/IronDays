@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Guild's Charter of Secrecy</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&amp;family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@600;700&amp;family=Roboto+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for the "ancient" feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a3a3a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d41111; 
+        }
+        
+        /* Texture overlay class */
+        .bg-stone-texture {
+            background-color: #1c1c1c;
+            background-image: radial-gradient(circle at 50% 50%, #2a2a2a 0%, #1c1c1c 100%);
+        }
+        
+        .text-steely-blue {
+            color: #aebcc9;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d41111",
+                        "background-light": "#f8f6f6", // Kept from original config, though mostly unused in this dark UI
+                        "background-dark": "#0f0f0f",
+                        "stone-dark": "#181111",
+                        "stone-light": "#262626",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "cinzel": ["Cinzel Decorative", "serif"],
+                        "poppins": ["Poppins", "sans-serif"],
+                        "space": ["Space Grotesk", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                    boxShadow: {
+                        'ledger': '0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.05) inset',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark text-gray-200 antialiased overflow-hidden selection:bg-primary selection:text-white">
+<div class="flex h-screen w-full relative">
+<!-- Background Texture Layer -->
+<div class="absolute inset-0 z-0 opacity-40 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] mix-blend-overlay"></div>
+<!-- Sidebar Navigation (Fixed Left) -->
+<aside class="hidden md:flex w-24 flex-col items-center py-12 border-r border-white/5 bg-[#121212] z-20 h-full relative">
+<div class="mb-10 text-primary opacity-80">
+<span class="material-symbols-outlined !text-4xl">shield</span>
+</div>
+<nav class="flex flex-col gap-8 w-full">
+<a class="group flex flex-col items-center gap-1 cursor-pointer w-full py-2 hover:bg-white/5 transition-colors" href="#article-1">
+<span class="text-primary font-cinzel text-xl font-bold group-hover:scale-110 transition-transform">I</span>
+<div class="h-1 w-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</a>
+<a class="group flex flex-col items-center gap-1 cursor-pointer w-full py-2 hover:bg-white/5 transition-colors" href="#article-2">
+<span class="text-gray-500 group-hover:text-primary font-cinzel text-xl font-bold transition-colors">II</span>
+</a>
+<a class="group flex flex-col items-center gap-1 cursor-pointer w-full py-2 hover:bg-white/5 transition-colors" href="#article-3">
+<span class="text-gray-500 group-hover:text-primary font-cinzel text-xl font-bold transition-colors">III</span>
+</a>
+<a class="group flex flex-col items-center gap-1 cursor-pointer w-full py-2 hover:bg-white/5 transition-colors" href="#article-4">
+<span class="text-gray-500 group-hover:text-primary font-cinzel text-xl font-bold transition-colors">IV</span>
+</a>
+<a class="group flex flex-col items-center gap-1 cursor-pointer w-full py-2 hover:bg-white/5 transition-colors" href="#article-5">
+<span class="text-gray-500 group-hover:text-primary font-cinzel text-xl font-bold transition-colors">V</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-4">
+<button class="text-gray-500 hover:text-white transition-colors" title="Back to Home">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto relative z-10 scroll-smooth px-4 py-8 md:px-0 md:py-12">
+<!-- The Stone Ledger Container -->
+<div class="max-w-[960px] mx-auto bg-stone-texture shadow-ledger border border-white/5 relative min-h-[1200px] mb-20 rounded-sm overflow-hidden">
+<!-- Decorative Top Border -->
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
+<!-- Ledger Header -->
+<header class="flex flex-col items-center pt-16 pb-12 px-12 md:px-24 border-b border-white/5 relative">
+<!-- Wax Seal -->
+<div class="mb-8 relative group cursor-default">
+<div class="absolute inset-0 bg-primary blur-2xl opacity-10 rounded-full group-hover:opacity-20 transition-opacity"></div>
+<div class="relative size-20 rounded-full bg-[#2a2a2a] border-4 border-[#3a3a3a] flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined text-4xl text-gray-400 drop-shadow-md">gavel</span>
+</div>
+</div>
+<h1 class="text-center font-cinzel text-4xl md:text-5xl lg:text-6xl text-gray-100 font-bold tracking-wide leading-tight mb-4 drop-shadow-lg">
+                        THE CHARTER OF SECRECY
+                    </h1>
+<p class="text-center font-space text-lg md:text-xl text-gray-400 font-light tracking-widest uppercase">
+                        The immutable pact between the forge and the smith.
+                    </p>
+</header>
+<!-- Ledger Content -->
+<div class="px-8 md:px-20 py-12 flex flex-col gap-16">
+<!-- Article I -->
+<section class="flex flex-col md:flex-row gap-6 md:gap-10" id="article-1">
+<div class="flex-shrink-0 md:w-16 text-center md:text-right">
+<span class="font-cinzel text-5xl text-primary drop-shadow-md">I</span>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<h2 class="text-steely-blue font-poppins text-2xl font-semibold tracking-tight">The Gathering of Ore</h2>
+<div class="font-display text-gray-300 leading-8 text-lg font-light space-y-4">
+<p>
+                                    To forge your path, we must collect raw materials. We collect only what is explicitly offered by you, the Smith, upon entry to the Guild. This includes your 
+                                    <span class="group relative cursor-help inline-block bg-white/5 px-1.5 py-0.5 rounded border border-white/5 text-gray-200 font-mono text-sm hover:border-primary/50 transition-colors">
+                                        Identity Markers
+                                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#0a0a0a] border border-primary text-gray-300 text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-xl">
+                                            Name, Email Address, and Avatar provided during registration.
+                                        </span>
+</span>
+                                    and the logs of your daily toils.
+                                </p>
+<p>
+                                    Passive collection is limited to 
+                                    <span class="group relative cursor-help inline-block bg-white/5 px-1.5 py-0.5 rounded border border-white/5 text-gray-200 font-mono text-sm hover:border-primary/50 transition-colors">
+                                        Forge Telemetry
+                                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#0a0a0a] border border-primary text-gray-300 text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-xl">
+                                            Device type, browser version, and session duration for performance tuning.
+                                        </span>
+</span>. We do not track your movements outside the walls of this application.
+                                </p>
+</div>
+</div>
+</section>
+<!-- Pillar of the Pact I -->
+<div class="relative py-10 flex flex-col items-center gap-4 text-center border-y border-white/5 bg-white/[0.02]">
+<span class="material-symbols-outlined text-4xl text-gray-500 font-light">diamond</span>
+<p class="font-space text-xl text-gray-300 max-w-2xl leading-relaxed">
+                            "Your data is the ore you bring. It never leaves your forge without your say."
+                        </p>
+</div>
+<!-- Article II -->
+<section class="flex flex-col md:flex-row gap-6 md:gap-10" id="article-2">
+<div class="flex-shrink-0 md:w-16 text-center md:text-right">
+<span class="font-cinzel text-5xl text-primary drop-shadow-md">II</span>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<h2 class="text-steely-blue font-poppins text-2xl font-semibold tracking-tight">The Smelting Process</h2>
+<div class="font-display text-gray-300 leading-8 text-lg font-light space-y-4">
+<p>
+                                    Your data undergoes processing solely to temper your experience. Our 
+                                    <span class="group relative cursor-help inline-block bg-white/5 px-1.5 py-0.5 rounded border border-white/5 text-gray-200 font-mono text-sm hover:border-primary/50 transition-colors">
+                                        Algorithmic Anvil
+                                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#0a0a0a] border border-primary text-gray-300 text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-xl">
+                                            The AI logic used to generate coaching advice and workout plans.
+                                        </span>
+</span>
+                                    analyzes your inputs to construct personalized regimens. 
+                                </p>
+<p>
+                                    We do not sell, barter, or trade your ore with third-party merchants. Your progress is strictly for the Guild's internal archivists to ensure the system remains sharp.
+                                </p>
+</div>
+</div>
+</section>
+<!-- Pillar of the Pact II -->
+<div class="relative py-10 flex flex-col items-center gap-4 text-center border-y border-white/5 bg-white/[0.02]">
+<span class="material-symbols-outlined text-4xl text-gray-500 font-light">lock</span>
+<p class="font-space text-xl text-gray-300 max-w-2xl leading-relaxed">
+                            "What happens in the fire stays in the fire. The smoke does not signal to others."
+                        </p>
+</div>
+<!-- Article III -->
+<section class="flex flex-col md:flex-row gap-6 md:gap-10" id="article-3">
+<div class="flex-shrink-0 md:w-16 text-center md:text-right">
+<span class="font-cinzel text-5xl text-primary drop-shadow-md">III</span>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<h2 class="text-steely-blue font-poppins text-2xl font-semibold tracking-tight">The Vault's Integrity</h2>
+<div class="font-display text-gray-300 leading-8 text-lg font-light space-y-4">
+<p>
+                                    The Guild employs 
+                                    <span class="group relative cursor-help inline-block bg-white/5 px-1.5 py-0.5 rounded border border-white/5 text-gray-200 font-mono text-sm hover:border-primary/50 transition-colors">
+                                        AES-256 Encryption
+                                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#0a0a0a] border border-primary text-gray-300 text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-xl">
+                                            Advanced Encryption Standard with a 256-bit key size. Military-grade security.
+                                        </span>
+</span>
+                                    at rest and in transit. The walls of our database are thick, monitored by automated sentinels day and night.
+                                </p>
+<p>
+                                    Should a breach occur in the vault walls, you will be notified by raven (email) within 72 hours of discovery, detailing the extent of the damage and the repairs underway.
+                                </p>
+</div>
+</div>
+</section>
+<!-- Article IV -->
+<section class="flex flex-col md:flex-row gap-6 md:gap-10" id="article-4">
+<div class="flex-shrink-0 md:w-16 text-center md:text-right">
+<span class="font-cinzel text-5xl text-primary drop-shadow-md">IV</span>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<h2 class="text-steely-blue font-poppins text-2xl font-semibold tracking-tight">The Right to Strike</h2>
+<div class="font-display text-gray-300 leading-8 text-lg font-light space-y-4">
+<p>
+                                    You possess the ultimate hammer. You may strike your record from our books at any time. By invoking the 
+                                    <span class="group relative cursor-help inline-block bg-white/5 px-1.5 py-0.5 rounded border border-white/5 text-gray-200 font-mono text-sm hover:border-primary/50 transition-colors">
+                                        Right to Erasure
+                                        <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-[#0a0a0a] border border-primary text-gray-300 text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity z-50 shadow-xl">
+                                            Often called the 'Right to be Forgotten'. We will delete all your personal data.
+                                        </span>
+</span>, 
+                                    we will dissolve your account and all associated logs permanently.
+                                </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Ledger Footer -->
+<div class="bg-[#151515] px-8 md:px-20 py-10 border-t border-white/5 flex flex-col items-center gap-8">
+<div class="flex items-center gap-3 text-gray-500">
+<span class="material-symbols-outlined">edit_note</span>
+<p class="font-mono text-sm">This charter was last tempered on: <span class="text-gray-300">OCTOBER 24, 2023</span></p>
+</div>
+<button class="relative group overflow-hidden bg-[#222] border border-white/10 px-10 py-4 rounded shadow-lg hover:border-primary/50 transition-all duration-300">
+<div class="absolute inset-0 w-0 bg-primary/10 transition-all duration-[250ms] ease-out group-hover:w-full"></div>
+<span class="relative flex items-center gap-3 font-poppins font-medium text-gray-200 tracking-wide">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">verified</span>
+                            SEAL &amp; RETURN TO FORGE
+                        </span>
+</button>
+<p class="text-xs text-gray-600 font-mono text-center max-w-md">
+                        By sealing this document, you acknowledge the terms set forth within the Iron Days Guild.
+                    </p>
+</div>
+</div>
+<!-- Footer for the page itself (outside ledger) -->
+<footer class="flex justify-center pb-8 opacity-40 hover:opacity-100 transition-opacity">
+<div class="flex gap-6 text-sm text-gray-500 font-display">
+<a class="hover:text-primary transition-colors" href="#">Contact The Guild</a>
+<span class="text-gray-700">|</span>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

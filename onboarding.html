@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - Goal Setting</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f59f0a",
+              "background-light": "#f8f7f5",
+              "background-dark": "#231c10", // Matching the provided bg color
+              "surface-dark": "#342a18",
+              "surface-border": "#493b22",
+              "text-muted": "#ccb58f",
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "2rem", 
+              "xl": "3rem", 
+              "full": "9999px"
+            },
+            boxShadow: {
+              'glow-primary': '0 0 20px rgba(245, 159, 10, 0.15)',
+              'glow-active': '0 0 30px rgba(245, 159, 10, 0.25)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .card-hover:hover .icon-glow {
+            color: #f59f0a;
+            text-shadow: 0 0 10px rgba(245, 159, 10, 0.5);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-background-dark">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden">
+<!-- Background decorative glow -->
+<div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
+<div class="layout-container flex h-full grow flex-col z-10 relative">
+<!-- Header / Logo -->
+<header class="flex items-center justify-center py-8">
+<div class="flex items-center gap-3 text-white opacity-0 animate-[fadeIn_1s_ease-out_forwards]" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined text-primary text-3xl">local_fire_department</span>
+<h2 class="text-xl font-bold tracking-[0.15em] leading-tight">IRON DAYS</h2>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 pb-12 w-full max-w-7xl mx-auto">
+<!-- Hero Text -->
+<div class="text-center mb-12 max-w-2xl opacity-0 animate-[fadeInUp_0.8s_ease-out_forwards]" style="animation-delay: 0.5s;">
+<p class="text-primary font-medium tracking-widest text-sm uppercase mb-3">Define your protocol</p>
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 text-white">
+                        What brings you to <br/>the forge?
+                    </h1>
+</div>
+<!-- Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full opacity-0 animate-[fadeInUp_0.8s_ease-out_forwards]" style="animation-delay: 0.8s;">
+<!-- Card 1: The Builder (Selected State Simulation) -->
+<div class="group relative cursor-pointer">
+<div class="absolute -inset-0.5 bg-gradient-to-b from-primary to-primary/50 rounded-[2.5rem] blur opacity-30 transition duration-500 group-hover:opacity-75"></div>
+<div class="relative flex flex-col items-center text-center h-full p-8 md:p-10 bg-surface-dark border-2 border-primary rounded-[2.5rem] shadow-glow-active transition-transform duration-300 hover:-translate-y-1">
+<div class="mb-6 p-4 rounded-full bg-surface-border/50 text-primary">
+<span class="material-symbols-outlined text-4xl icon-glow transition-all duration-300">construction</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2">The Builder</h3>
+<p class="text-text-muted text-sm leading-relaxed">
+                                Construct a new foundation. Create atomic habits from scratch.
+                            </p>
+<!-- Selection Indicator Check -->
+<div class="absolute top-6 right-6 text-primary">
+<span class="material-symbols-outlined text-2xl fill-1">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Card 2: The Breaker -->
+<div class="group relative cursor-pointer card-hover">
+<div class="absolute -inset-0.5 bg-gradient-to-b from-red-600 to-red-900 rounded-[2.5rem] blur opacity-0 transition duration-500 group-hover:opacity-40"></div>
+<div class="relative flex flex-col items-center text-center h-full p-8 md:p-10 bg-surface-dark border border-surface-border rounded-[2.5rem] transition-all duration-300 hover:border-red-500/50 hover:bg-[#3a2e1b] hover:-translate-y-1">
+<div class="mb-6 p-4 rounded-full bg-surface-border/30 text-white group-hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-4xl icon-glow transition-all duration-300">link_off</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2 group-hover:text-red-100 transition-colors">The Breaker</h3>
+<p class="text-text-muted text-sm leading-relaxed group-hover:text-white/80 transition-colors">
+                                Shatter old chains. Dismantle bad habits effectively.
+                            </p>
+</div>
+</div>
+<!-- Card 3: The Refiner -->
+<div class="group relative cursor-pointer card-hover">
+<div class="absolute -inset-0.5 bg-gradient-to-b from-teal-500 to-teal-900 rounded-[2.5rem] blur opacity-0 transition duration-500 group-hover:opacity-40"></div>
+<div class="relative flex flex-col items-center text-center h-full p-8 md:p-10 bg-surface-dark border border-surface-border rounded-[2.5rem] transition-all duration-300 hover:border-teal-500/50 hover:bg-[#3a2e1b] hover:-translate-y-1">
+<div class="mb-6 p-4 rounded-full bg-surface-border/30 text-white group-hover:text-teal-400 transition-colors">
+<span class="material-symbols-outlined text-4xl icon-glow transition-all duration-300">diamond</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-2 group-hover:text-teal-100 transition-colors">The Refiner</h3>
+<p class="text-text-muted text-sm leading-relaxed group-hover:text-white/80 transition-colors">
+                                Sharpen the blade. Optimize and fine-tune your existing routine.
+                            </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full max-w-[960px] mx-auto px-6 pb-10 pt-4 flex flex-col gap-8 opacity-0 animate-[fadeIn_1s_ease-out_forwards]" style="animation-delay: 1.2s;">
+<!-- Progress Bar -->
+<div class="w-full flex justify-center items-center gap-4">
+<span class="text-xs font-bold text-text-muted uppercase tracking-widest">Step 1 of 4</span>
+<div class="h-1 w-32 bg-surface-border rounded-full overflow-hidden">
+<div class="h-full w-1/4 bg-primary rounded-full"></div>
+</div>
+</div>
+<!-- Continue Button -->
+<div class="flex justify-center">
+<button class="group relative flex items-center justify-center gap-3 w-full max-w-sm h-14 bg-primary hover:bg-[#d98c09] text-background-dark font-bold text-base rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(245,159,10,0.4)] hover:shadow-[0_0_25px_rgba(245,159,10,0.6)] hover:scale-[1.02]">
+<span>Continue to the Anvil</span>
+<span class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+</div>
+<!-- Custom Animation Keyframes (Since no external CSS/JS allowed for complex animations) -->
+<style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body></html>

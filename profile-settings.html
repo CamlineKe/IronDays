@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - The Forge Armory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Poppins:wght@700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "primary-dark": "#b45309",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#181511",
+                        "forge-panel": "#221c10",
+                        "metal-border": "#393328",
+                        "metal-surface": "#2a241b",
+                        "text-muted": "#baaf9c",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "title": ["Poppins", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 10px rgba(245, 159, 10, 0.3)",
+                        "inset-panel": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.6)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .engraved-text {
+            text-shadow: 2px 2px 2px rgba(0,0,0,0.8), -1px -1px 0 rgba(255,255,255,0.05);
+        }
+        .metal-gradient {
+            background: linear-gradient(180deg, #393328 0%, #221c10 100%);
+        }
+        .metal-tab-active {
+            box-shadow: 0 4px 0 0 #f59f0a;
+            background: linear-gradient(180deg, #2a241b 0%, #181511 100%);
+        }
+        .switch-track {
+            background: linear-gradient(90deg, #221c10 0%, #393328 100%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+        }
+        /* Temperature gauge slider */
+        input[type=range] {
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #f59f0a;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 8px #f59f0a;
+            border: 2px solid #181511;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #3b82f6 0%, #f59f0a 50%, #ef4444 100%);
+            border-radius: 4px;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-white flex flex-col">
+<!-- Top Navbar -->
+<header class="w-full bg-[#181511] border-b border-[#393328] z-20 sticky top-0">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-[32px]">shield_with_house</span>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight">Iron Days</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center p-2 rounded-lg bg-[#2a241b] hover:bg-[#393328] text-white transition-colors border border-[#393328]">
+<span class="material-symbols-outlined text-sm">settings</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded-lg bg-[#2a241b] hover:bg-[#393328] text-white transition-colors border border-[#393328]">
+<span class="material-symbols-outlined text-sm">notifications</span>
+</button>
+<button class="flex items-center justify-center p-2 rounded-lg bg-[#2a241b] hover:bg-[#393328] text-white transition-colors border border-[#393328]">
+<span class="material-symbols-outlined text-sm">person</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Page Header -->
+<div class="flex flex-col items-center justify-center mb-8 text-center space-y-2">
+<div class="p-3 bg-[#2a241b] rounded-full border border-[#393328] mb-2 shadow-lg">
+<span class="material-symbols-outlined text-4xl text-primary">construction</span>
+</div>
+<h1 class="font-title text-4xl md:text-5xl font-black tracking-[-0.03em] uppercase text-white engraved-text">
+                The Forge Armory
+            </h1>
+<p class="text-text-muted font-light text-lg">
+                Calibrate your tools. Secure your vault.
+            </p>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex flex-wrap border-b border-[#393328] bg-[#221c10] rounded-t-lg overflow-hidden">
+<button class="flex-1 py-4 px-6 flex items-center justify-center gap-2 metal-tab-active border-r border-[#393328] transition-all group">
+<span class="material-symbols-outlined text-primary group-hover:text-white transition-colors">settings_account_box</span>
+<span class="font-bold text-sm tracking-wide text-white">ACCOUNT ANVIL</span>
+</button>
+<button class="flex-1 py-4 px-6 flex items-center justify-center gap-2 bg-[#1c1813] hover:bg-[#2a241b] border-r border-[#393328] transition-all group border-b-4 border-b-transparent">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors">notifications</span>
+<span class="font-bold text-sm tracking-wide text-text-muted group-hover:text-white">PREFERENCE BELLOWS</span>
+</button>
+<button class="flex-1 py-4 px-6 flex items-center justify-center gap-2 bg-[#1c1813] hover:bg-[#2a241b] transition-all group border-b-4 border-b-transparent">
+<span class="material-symbols-outlined text-text-muted group-hover:text-red-500 transition-colors">warning</span>
+<span class="font-bold text-sm tracking-wide text-text-muted group-hover:text-white">THE QUENCHING TANK</span>
+</button>
+</div>
+<!-- Main Content Panel -->
+<div class="bg-[#181511] border-x border-b border-[#393328] rounded-b-lg shadow-inset-panel p-6 md:p-10 space-y-12 relative overflow-hidden">
+<!-- Decorative background effect -->
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+<!-- ACCOUNT ANVIL CONTENT -->
+<!-- Identity Plate Section -->
+<section class="relative z-10">
+<div class="flex items-center gap-3 mb-6 border-b border-[#393328] pb-3">
+<span class="material-symbols-outlined text-primary">badge</span>
+<h3 class="text-xl font-bold text-white tracking-tight">Identity Plate</h3>
+</div>
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<!-- Avatar -->
+<div class="flex-shrink-0 relative group cursor-pointer mx-auto md:mx-0">
+<div class="w-32 h-32 rounded-full border-4 border-[#393328] bg-[#221c10] flex items-center justify-center relative overflow-hidden shadow-lg">
+<!-- Gear shape background hint -->
+<div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+<span class="font-title text-4xl font-bold text-white z-10">JD</span>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-black rounded-full p-2 border-2 border-[#181511] shadow-lg hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm font-bold">edit</span>
+</div>
+</div>
+<!-- Fields -->
+<div class="flex-grow w-full space-y-5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="space-y-2">
+<label class="text-xs uppercase font-bold text-text-muted tracking-wider">Name in the Forge</label>
+<div class="relative">
+<input class="w-full bg-[#221c10] border border-[#393328] rounded text-white px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-display font-medium shadow-inner" type="text" value="John Doe"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-text-muted">edit_note</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs uppercase font-bold text-text-muted tracking-wider">Courier's Address</label>
+<div class="flex gap-2">
+<input class="w-full bg-[#221c10] border border-[#393328] rounded text-white px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-mono text-sm shadow-inner text-gray-400" type="email" value="blacksmith@irondays.com"/>
+<button class="bg-primary/20 hover:bg-primary/30 text-primary border border-primary/50 px-4 rounded font-bold text-sm uppercase transition-colors">
+                                        Update
+                                    </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="space-y-2">
+<label class="text-xs uppercase font-bold text-text-muted tracking-wider">Title / Level</label>
+<div class="bg-[#221c10]/50 border border-[#393328] rounded px-4 py-3 flex items-center justify-between">
+<span class="text-primary font-bold">Master Smith - Lvl 12</span>
+<span class="material-symbols-outlined text-yellow-500">military_tech</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gate Keys Section -->
+<section class="relative z-10 pt-4">
+<div class="flex items-center gap-3 mb-6 border-b border-[#393328] pb-3">
+<span class="material-symbols-outlined text-primary">key</span>
+<h3 class="text-xl font-bold text-white tracking-tight">Gate Keys</h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Password Card -->
+<div class="bg-[#221c10] rounded-lg border border-[#393328] p-6 shadow-lg">
+<div class="flex items-start justify-between mb-6">
+<div>
+<h4 class="font-bold text-white mb-1">Passphrase Vault</h4>
+<p class="text-sm text-text-muted">Last updated 3 months ago</p>
+</div>
+<span class="material-symbols-outlined text-text-muted text-3xl opacity-50">lock</span>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex items-center gap-2 font-mono text-sm text-gray-500">
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+<span class="material-symbols-outlined text-base">fiber_manual_record</span>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary-dark text-black font-bold py-3 px-4 rounded transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">vpn_key</span>
+                            Forge New Passphrase
+                        </button>
+</div>
+<!-- Connected Accounts -->
+<div class="bg-[#221c10] rounded-lg border border-[#393328] p-6 shadow-lg">
+<div class="flex items-start justify-between mb-6">
+<div>
+<h4 class="font-bold text-white mb-1">Connected Alliances</h4>
+<p class="text-sm text-text-muted">Manage external authentication methods</p>
+</div>
+<span class="material-symbols-outlined text-text-muted text-3xl opacity-50">link</span>
+</div>
+<div class="space-y-3">
+<!-- Google (Connected) -->
+<div class="flex items-center justify-between p-3 bg-[#181511] rounded border border-[#393328]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center" data-alt="Google G Logo">
+<!-- Simulating Google G -->
+<span class="font-bold text-blue-500 font-sans">G</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-sm">Google</span>
+<span class="font-mono text-xs text-green-500">CONNECTED</span>
+</div>
+</div>
+<a class="text-xs text-text-muted hover:text-white underline font-mono" href="#">SEVER</a>
+</div>
+<!-- Apple (Not Connected) -->
+<div class="flex items-center justify-between p-3 bg-[#181511] rounded border border-[#393328]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center" data-alt="Apple Logo">
+<span class="material-symbols-outlined text-black text-xl">dataset</span>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-sm">Apple</span>
+<span class="font-mono text-xs text-text-muted">NOT LINKED</span>
+</div>
+</div>
+<button class="text-xs border border-primary text-primary px-3 py-1 rounded hover:bg-primary hover:text-black transition-colors font-bold uppercase">
+                                    Connect
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PREFERENCE BELLOWS PREVIEW (Visually simulating the second tab content as requested in layout, 
+                 though only one view is active. I will add the Preference section below as if scrolling down or as a separated block 
+                 to fulfill the "Output a design in a single page" requirement and showcase all components requested) -->
+<div class="w-full border-t border-[#393328] my-8"></div>
+<!-- NOTE: This section below represents content that would be in the "PREFERENCE BELLOWS" tab -->
+<div class="opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-mono text-primary uppercase">[PREVIEW: TAB 2 CONTENT]</span>
+</div>
+<!-- Forge Rhythm Section -->
+<section class="mb-10">
+<div class="flex items-center gap-3 mb-6 border-b border-[#393328] pb-3">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h3 class="text-xl font-bold text-white tracking-tight">Forge Rhythm</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Timezone -->
+<div class="space-y-4">
+<label class="text-sm font-bold text-text-muted block">Where your anvil rests.</label>
+<div class="bg-[#221c10] border border-[#393328] rounded-lg p-1 relative h-32 overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center opacity-30" data-alt="Abstract World Map Silhouette" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD8rNelz7gIjHaLYSCOhijIB5NHaHuJtH_CHruLxz1pXqd96cHh8jFH4rjU0umijX3HLCwykjSV39olrE7OhtUNqO76YL8xepocuUr8mC4fcJasPGAbCFQstCRTh3IA2HhcxX02RMZLDxijQcstknZjIahC7jtHpkgqPX7RQylZeQz4XgcmYgHAJjqkA34eNz2Mir1eWpQd-KThXUoA_BDKTrzhdbr60Gv1w6pUe-QgQYh7ESdTCrt9R9NLukT1HWVbTEITi3VG4g');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#221c10] to-transparent"></div>
+<div class="relative z-10 p-4 h-full flex flex-col justify-end">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary shadow-glow animate-pulse"></span>
+<span class="font-mono text-sm text-white">UTC-05:00 Eastern Time</span>
+</div>
+</div>
+<select class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+<option>UTC-05:00 Eastern Time</option>
+<option>UTC-08:00 Pacific Time</option>
+<option>UTC+00:00 GMT</option>
+</select>
+</div>
+</div>
+<!-- Daily Review Time -->
+<div class="space-y-4">
+<label class="text-sm font-bold text-text-muted block">When the bell tolls for your daily review.</label>
+<div class="flex items-center gap-4 bg-[#221c10] p-4 rounded-lg border border-[#393328]">
+<div class="relative w-16 h-16 flex items-center justify-center border-2 border-[#393328] rounded-full">
+<div class="absolute w-full h-full rounded-full border-t-2 border-primary rotate-45"></div>
+<span class="material-symbols-outlined text-primary">timelapse</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title text-2xl font-bold text-white">08:00 PM</span>
+<span class="text-xs text-text-muted">Daily Reset</span>
+</div>
+<button class="ml-auto text-primary hover:text-white">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Anvil's Chime & Display Temper -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Anvil's Chime -->
+<section>
+<div class="flex items-center gap-3 mb-6 border-b border-[#393328] pb-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h3 class="text-xl font-bold text-white tracking-tight">Anvil's Chime</h3>
+</div>
+<div class="space-y-4 bg-[#221c10] p-5 rounded-lg border border-[#393328]">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-white">DAILY REMINDERS</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 switch-track rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#f59f0a] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/20"></div>
+</label>
+</div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-white">STREAK ALERTS</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 switch-track rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#f59f0a] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/20"></div>
+</label>
+</div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-white">AI NUDGES</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 switch-track rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#544b3b] after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/20"></div>
+</label>
+</div>
+<div class="pt-4 mt-2 border-t border-[#393328]">
+<div class="flex justify-between mb-2">
+<span class="text-sm font-bold text-white">Forging Sounds</span>
+<span class="text-xs font-mono text-primary">75% HEAT</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="75"/>
+</div>
+</div>
+</section>
+<!-- Display Temper -->
+<section>
+<div class="flex items-center gap-3 mb-6 border-b border-[#393328] pb-3">
+<span class="material-symbols-outlined text-primary">contrast</span>
+<h3 class="text-xl font-bold text-white tracking-tight">Display Temper</h3>
+</div>
+<div class="bg-[#221c10] p-5 rounded-lg border border-[#393328]">
+<p class="text-sm text-text-muted mb-4">Choose the ambiance of your workspace.</p>
+<div class="flex gap-4">
+<!-- Dark Mode (Active) -->
+<button class="flex-1 p-4 rounded border-2 border-primary bg-[#181511] flex flex-col items-center gap-2 relative">
+<div class="absolute top-2 right-2 text-primary">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+</div>
+<span class="material-symbols-outlined text-3xl text-gray-400">dark_mode</span>
+<span class="text-sm font-bold">Dark Forge</span>
+</button>
+<!-- Light Mode -->
+<button class="flex-1 p-4 rounded border border-[#393328] bg-[#f8f7f5] flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-3xl text-orange-500">light_mode</span>
+<span class="text-sm font-bold text-black">Light Forge</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

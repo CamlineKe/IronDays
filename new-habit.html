@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - Forge New Habit</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@400;600;700&amp;family=Roboto+Mono:wght@300;400&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "primary-dim": "#b45309",
+                        "crimson": "#dc2626",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#181511",
+                        "surface-dark": "#231f1a",
+                        "surface-border": "#393328",
+                        "text-muted": "#baaf9c",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "poppins": ["Poppins", "sans-serif"],
+                        "inter": ["Inter", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 15px rgba(245, 159, 10, 0.3)",
+                        "glow-strong": "0 0 25px rgba(245, 159, 10, 0.5)",
+                    },
+                    animation: {
+                        "pulse-glow": "pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                    },
+                    keyframes: {
+                        "pulse-glow": {
+                            "0%, 100%": { opacity: "1", textShadow: "0 0 10px rgba(245, 159, 10, 0.2)" },
+                            "50%": { opacity: ".8", textShadow: "0 0 20px rgba(245, 159, 10, 0.6)" },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar for textarea */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #231f1a;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #393328;
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #f59f0a;
+        }
+        
+        .heat-distortion {
+            filter: url('#heat-wave');
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-x-hidden">
+<!-- SVG Filter for Heat Distortion Effect (Subtle) -->
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<filter id="heat-wave">
+<feturbulence basefrequency="0.01 0.002" numoctaves="1" result="warp" type="fractalNoise"></feturbulence>
+<fedisplacementmap in="SourceGraphic" in2="warp" scale="2" xchannelselector="R" ychannelselector="G"></fedisplacementmap>
+</filter>
+</defs>
+</svg>
+<div class="relative flex min-h-screen flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-surface-border bg-background-dark px-6 py-4 lg:px-10">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">local_fire_department</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-wide font-display uppercase">Iron Days</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-text-muted hover:text-white transition-colors text-sm font-medium leading-normal font-poppins" href="#">Dashboard</a>
+<a class="text-white text-sm font-medium leading-normal font-poppins border-b-2 border-primary pb-1" href="#">Foundry</a>
+<a class="text-text-muted hover:text-white transition-colors text-sm font-medium leading-normal font-poppins" href="#">Journal</a>
+<a class="text-text-muted hover:text-white transition-colors text-sm font-medium leading-normal font-poppins" href="#">Archives</a>
+</div>
+<div class="flex gap-4 items-center justify-end">
+<button class="text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-text-muted hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border border-surface-border" data-alt="User profile avatar showing a stylized metallic face" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxn1klIIiiHilq6ubbvo6EVlTRDC5fHi-UrymxosW-b62qetw5SDbLeiRlSp38wl2-P1QF9lk0cguHx6Xems35bpUlFqcfeWVGGFkafoIWCOc80y_KcN3cTa_hlTIzbBOqGVnZUbIMKe4kXHpfS0b2lJqA_ydRf00Yoecr2_sQ1GfwFmIvKgdYEwpcZiI_bFMDLC8VDYii_qa-HTmV7NfgIjNfVapp5l3f7te3E1mJkWCE_Eo3tiy8MTe5PjYvcI6-zLs4BxQaMQ");'></div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center w-full px-4 py-8 md:py-12">
+<div class="w-full max-w-[1024px] flex flex-col gap-10">
+<!-- Page Heading -->
+<div class="text-center space-y-4 relative">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-32 bg-primary/10 blur-[60px] rounded-full pointer-events-none"></div>
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white uppercase heat-distortion relative z-10" style="text-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+                        Forge a New Ingot
+                    </h1>
+<p class="text-primary text-lg md:text-xl font-light font-display animate-pulse-glow tracking-widest uppercase">
+                        Define its shape, temper, and weight with care.
+                    </p>
+</div>
+<!-- Path Selection -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+<!-- Path 1: Active -->
+<button class="group relative flex flex-col items-center gap-4 rounded-xl border-2 border-primary bg-surface-dark p-6 transition-all shadow-glow hover:shadow-glow-strong text-left">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-50 rounded-xl"></div>
+<div class="relative z-10 flex items-center justify-between w-full">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-primary/20 rounded-lg text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined text-3xl">handyman</span>
+</div>
+<div>
+<h3 class="text-xl font-bold font-poppins text-white">HAMMER &amp; CHISEL</h3>
+<p class="text-sm text-text-muted font-mono">Manual construction</p>
+</div>
+</div>
+<div class="size-4 rounded-full bg-primary shadow-[0_0_10px_#f59f0a]"></div>
+</div>
+</button>
+<!-- Path 2: Inactive -->
+<button class="group relative flex flex-col items-center gap-4 rounded-xl border border-surface-border bg-background-dark p-6 transition-all hover:border-text-muted hover:bg-surface-dark/50 text-left opacity-70 hover:opacity-100">
+<div class="relative z-10 flex items-center justify-between w-full">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-surface-border rounded-lg text-text-muted group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div>
+<h3 class="text-xl font-bold font-poppins text-text-muted group-hover:text-white transition-colors">CONSULT THE MASTER</h3>
+<p class="text-sm text-text-muted/60 font-mono">AI-Guided conversation</p>
+</div>
+</div>
+</div>
+</button>
+</div>
+<!-- The Form (The Mold) -->
+<div class="w-full bg-surface-dark border border-surface-border rounded-xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full pointer-events-none"></div>
+<div class="space-y-10 relative z-10">
+<!-- Section 1: Identity -->
+<div class="space-y-4">
+<label class="block">
+<span class="text-sm font-bold font-poppins text-text-muted uppercase tracking-wider mb-2 block">Name of the Ingot</span>
+<div class="relative">
+<input class="w-full bg-[#1c1814] border-l-4 border-l-primary border-y-0 border-r-0 text-white placeholder-text-muted/30 font-inter font-medium text-lg py-4 px-6 focus:ring-0 focus:bg-[#25201a] transition-colors" placeholder="e.g., Morning Meditation" type="text" value="Iron Will Awakening"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-text-muted">edit</span>
+</div>
+</label>
+</div>
+<!-- Section 2: Nature of the Ore -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+<!-- Build/Break Toggle -->
+<div class="space-y-4">
+<span class="text-sm font-bold font-poppins text-text-muted uppercase tracking-wider block">Nature of the Ore</span>
+<div class="flex bg-[#1c1814] p-1 rounded-lg border border-surface-border w-full max-w-sm">
+<button class="flex-1 py-3 px-4 rounded bg-primary text-black font-bold font-poppins text-sm tracking-wide shadow-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                                        BUILD
+                                    </button>
+<button class="flex-1 py-3 px-4 rounded text-text-muted hover:text-white font-medium font-poppins text-sm tracking-wide flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg">do_not_disturb_on</span>
+                                        BREAK
+                                    </button>
+</div>
+<p class="text-xs font-mono text-text-muted mt-2">Currently forging a constructive habit.</p>
+</div>
+<!-- Category Selector -->
+<div class="space-y-4">
+<span class="text-sm font-bold font-poppins text-text-muted uppercase tracking-wider block">Domain</span>
+<div class="flex flex-wrap gap-3">
+<button class="size-12 rounded-full bg-primary text-black flex items-center justify-center hover:scale-110 transition-transform shadow-glow" title="Health">
+<span class="material-symbols-outlined">fitness_center</span>
+</button>
+<button class="size-12 rounded-full bg-[#393328] text-text-muted border border-transparent hover:border-text-muted hover:text-white flex items-center justify-center transition-all" title="Mind">
+<span class="material-symbols-outlined">self_improvement</span>
+</button>
+<button class="size-12 rounded-full bg-[#393328] text-text-muted border border-transparent hover:border-text-muted hover:text-white flex items-center justify-center transition-all" title="Skill">
+<span class="material-symbols-outlined">school</span>
+</button>
+<button class="size-12 rounded-full bg-[#393328] text-text-muted border border-transparent hover:border-text-muted hover:text-white flex items-center justify-center transition-all" title="Wealth">
+<span class="material-symbols-outlined">attach_money</span>
+</button>
+<button class="size-12 rounded-full bg-[#393328] text-text-muted border border-transparent hover:border-text-muted hover:text-white flex items-center justify-center transition-all" title="Social">
+<span class="material-symbols-outlined">groups</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 3: Weight & Temper -->
+<div class="space-y-6 pt-6 border-t border-surface-border">
+<h3 class="text-lg font-bold font-poppins text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">scale</span>
+                                Weight &amp; Temper
+                            </h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Difficulty -->
+<div class="space-y-3">
+<label class="text-xs font-mono text-text-muted uppercase">Difficulty Rating</label>
+<div class="flex gap-4">
+<label class="cursor-pointer group">
+<input class="peer sr-only" name="difficulty" type="radio"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-lg border border-surface-border bg-[#1c1814] peer-checked:border-primary peer-checked:bg-primary/10 transition-all w-24">
+<span class="material-symbols-outlined text-3xl text-text-muted group-hover:text-white peer-checked:text-primary transition-colors">flight</span>
+<span class="text-xs font-bold text-text-muted group-hover:text-white peer-checked:text-white uppercase">Light</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input checked="" class="peer sr-only" name="difficulty" type="radio"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-lg border border-surface-border bg-[#1c1814] peer-checked:border-primary peer-checked:bg-primary/10 transition-all w-24">
+<span class="material-symbols-outlined text-3xl text-text-muted group-hover:text-white peer-checked:text-primary transition-colors">hardware</span>
+<span class="text-xs font-bold text-text-muted group-hover:text-white peer-checked:text-white uppercase">Solid</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" name="difficulty" type="radio"/>
+<div class="flex flex-col items-center gap-2 p-4 rounded-lg border border-surface-border bg-[#1c1814] peer-checked:border-primary peer-checked:bg-primary/10 transition-all w-24">
+<span class="material-symbols-outlined filled-icon text-3xl text-text-muted group-hover:text-white peer-checked:text-primary transition-colors">weight</span>
+<span class="text-xs font-bold text-text-muted group-hover:text-white peer-checked:text-white uppercase">Heavy</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Schedule -->
+<div class="space-y-3">
+<label class="text-xs font-mono text-text-muted uppercase">Ritual Schedule</label>
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<button class="size-8 rounded bg-primary text-black font-bold text-xs flex items-center justify-center">M</button>
+<button class="size-8 rounded bg-primary text-black font-bold text-xs flex items-center justify-center">T</button>
+<button class="size-8 rounded bg-primary text-black font-bold text-xs flex items-center justify-center">W</button>
+<button class="size-8 rounded bg-primary text-black font-bold text-xs flex items-center justify-center">T</button>
+<button class="size-8 rounded bg-primary text-black font-bold text-xs flex items-center justify-center">F</button>
+<button class="size-8 rounded bg-[#393328] text-text-muted hover:text-white hover:bg-[#4a4235] font-bold text-xs flex items-center justify-center transition-colors">S</button>
+<button class="size-8 rounded bg-[#393328] text-text-muted hover:text-white hover:bg-[#4a4235] font-bold text-xs flex items-center justify-center transition-colors">S</button>
+</div>
+<div class="flex items-center gap-2 bg-[#1c1814] border border-surface-border rounded px-3 py-2 w-fit">
+<span class="material-symbols-outlined text-text-muted text-sm">schedule</span>
+<input class="bg-transparent border-none text-white text-sm focus:ring-0 p-0 font-mono" type="time" value="06:30"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Crucible Description -->
+<div class="space-y-4 pt-6 border-t border-surface-border">
+<div class="flex justify-between items-end">
+<span class="text-sm font-bold font-poppins text-text-muted uppercase tracking-wider block">The Crucible Description</span>
+<span class="text-xs font-mono text-text-muted opacity-60">The 'Why' behind the strike</span>
+</div>
+<textarea class="w-full h-32 bg-[#1c1814] border border-surface-border rounded-lg text-white font-inter text-sm p-4 focus:ring-1 focus:ring-primary focus:border-primary resize-none placeholder-text-muted/30" placeholder="Why must this ingot be forged? What strength does it grant you?"></textarea>
+</div>
+<!-- Actions -->
+<div class="flex flex-col md:flex-row gap-4 pt-8">
+<button class="flex-1 py-4 bg-transparent border border-text-muted/30 text-text-muted font-bold font-poppins tracking-widest hover:border-white hover:text-white transition-all uppercase rounded text-sm">
+                                Preview Ingot
+                            </button>
+<button class="flex-[2] py-4 bg-primary hover:bg-white hover:text-black text-black font-black font-poppins tracking-widest text-lg uppercase rounded shadow-glow hover:shadow-glow-strong transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined animate-bounce">humerus</span>
+                                Strike The Ingot
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>

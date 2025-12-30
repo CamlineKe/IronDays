@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - The Guild Charter</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Poppins:wght@700;900&amp;family=Roboto+Mono:wght@500;700&amp;family=Space+Grotesk:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a", // Forged Orange
+                        "primary-light": "#fbd38d",
+                        "primary-dark": "#c05621",
+                        "background-light": "#f8f7f5", // Parchment-ish
+                        "background-dark": "#221c10",
+                        "steel-gray": "#4a5568",
+                        "iron-dark": "#1a202c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "poppins": ["Poppins", "sans-serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                        "grotesk": ["Space Grotesk", "sans-serif"],
+                    },
+                    backgroundImage: {
+                        'parchment': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .engraved-text {
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.5), -1px -1px 0px rgba(0,0,0,0.1);
+        }
+        .glow-orange {
+            box-shadow: 0 0 15px rgba(245, 159, 10, 0.3);
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e0; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0aec0; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#181511] overflow-x-hidden relative">
+<!-- Navbar -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#e6e2db]">
+<div class="px-4 md:px-10 py-3 flex items-center justify-between max-w-[1200px] mx-auto">
+<div class="flex items-center gap-4">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+</div>
+<h2 class="text-[#181511] text-lg font-bold font-display tracking-tight">Iron Days</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+<nav class="flex items-center gap-9">
+<a class="text-[#4a5568] hover:text-primary text-sm font-medium transition-colors" href="#">The Forge</a>
+<a class="text-[#4a5568] hover:text-primary text-sm font-medium transition-colors" href="#">My Guild</a>
+<a class="text-primary text-sm font-bold" href="#">Charter Hall</a>
+</nav>
+<button class="flex items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-iron-dark text-white hover:bg-black transition-colors text-sm font-bold">
+<span class="truncate">Profile</span>
+</button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-[#181511]">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<div class="flex flex-col min-h-screen">
+<!-- Hero / Header Section -->
+<section class="relative pt-16 pb-12 px-4 text-center overflow-hidden">
+<!-- Background Texture Simulation -->
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#8a7b60 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-6">
+<!-- Seal Watermark (CSS simulated) -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+<h1 class="text-4xl md:text-6xl font-black text-iron-dark font-poppins tracking-tight uppercase engraved-text">
+                    The Guild Charter
+                </h1>
+<p class="text-xl md:text-2xl font-light text-steel-gray font-grotesk max-w-2xl">
+                    Choose your tools. Forge accordingly.
+                </p>
+<div class="w-16 h-1 bg-primary rounded-full mt-2"></div>
+</div>
+</section>
+<!-- Pricing Section: The Twin Forges -->
+<section class="py-12 px-4 md:px-10 lg:px-40">
+<div class="max-w-[1080px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+<!-- Left: Journeyman (Free) -->
+<div class="relative flex flex-col gap-6 rounded-xl border border-[#cbd5e0] bg-white p-8 shadow-sm hover:shadow-md transition-shadow group">
+<!-- Icon Header -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-2">
+<h3 class="text-steel-gray text-xl font-bold font-poppins uppercase tracking-wide">Journeyman</h3>
+<p class="text-sm text-gray-500 font-display">For the apprentice learning their strike.</p>
+</div>
+<div class="size-12 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600">
+<span class="material-symbols-outlined text-[32px]">handyman</span>
+</div>
+</div>
+<!-- Price -->
+<div class="flex items-baseline gap-1">
+<span class="text-iron-dark text-4xl font-bold font-mono tracking-tighter">FREE</span>
+<span class="text-gray-400 text-sm font-medium">/ forever</span>
+</div>
+<hr class="border-[#e6e2db]"/>
+<!-- Features -->
+<div class="flex flex-col gap-4 flex-1">
+<p class="text-xs font-bold text-gray-400 uppercase tracking-widest">The Tool Rack</p>
+<ul class="space-y-3">
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-gray-400 text-[20px] shrink-0">check</span>
+<span>3 Active Ingots (Habits)</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-gray-400 text-[20px] shrink-0">check</span>
+<span>Basic Strike Tracker (Dashboard)</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-gray-400 text-[20px] shrink-0">check</span>
+<span>7-Day Forge History</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-gray-400 text-[20px] shrink-0">check</span>
+<span>The Herald's Chronicle (Notifications)</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-gray-400 text-[20px] shrink-0">check</span>
+<span>Join One Iron Club</span>
+</li>
+</ul>
+</div>
+<div class="mt-4">
+<button class="w-full flex items-center justify-center rounded-lg h-12 px-4 bg-gray-100 text-steel-gray hover:bg-gray-200 hover:text-iron-dark transition-all text-sm font-bold tracking-wide uppercase">
+                                Begin Apprenticeship
+                            </button>
+</div>
+</div>
+<!-- Right: Master Armorer (Paid) -->
+<div class="relative flex flex-col gap-6 rounded-xl border-2 border-primary/40 bg-white p-8 shadow-xl transform md:-translate-y-4 glow-orange">
+<!-- Badge -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm whitespace-nowrap">
+                            Most Popular
+                        </div>
+<!-- Icon Header -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-2">
+<h3 class="text-primary text-xl font-bold font-poppins uppercase tracking-wide">Master Armorer</h3>
+<p class="text-sm text-gray-500 font-grotesk">For the smith who commands their own flame.</p>
+</div>
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px] fill-current">diamond</span>
+</div>
+</div>
+<!-- Price -->
+<div class="flex items-baseline gap-1">
+<span class="text-iron-dark text-4xl font-bold font-mono tracking-tighter">$9</span>
+<span class="text-gray-400 text-sm font-medium font-mono">/ moon</span>
+</div>
+<!-- Oath Badge -->
+<div class="flex items-center gap-2 bg-orange-50 border border-orange-100 p-2 rounded-md">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<p class="text-[11px] text-orange-800 font-medium">Oath of Temper: Cancel any time. Your data remains yours.</p>
+</div>
+<hr class="border-orange-100"/>
+<!-- Features -->
+<div class="flex flex-col gap-4 flex-1">
+<p class="text-xs font-bold text-primary uppercase tracking-widest">The Master's Arsenal</p>
+<ul class="space-y-3">
+<li class="flex gap-3 text-sm text-iron-dark items-start font-medium">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">auto_awesome</span>
+<span>The Forge Master's Counsel (Full AI Coach)</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start font-medium">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">auto_awesome</span>
+<span>The Master Forge (Advanced Analytics)</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start font-medium">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">auto_awesome</span>
+<span>Found Unlimited Iron Clubs</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-primary/60 text-[20px] shrink-0">chevron_right</span>
+<span>Unlimited Active Ingots</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-primary/60 text-[20px] shrink-0">chevron_right</span>
+<span>Unlimited Forge History &amp; Archive</span>
+</li>
+<li class="flex gap-3 text-sm text-iron-dark items-start">
+<span class="material-symbols-outlined text-primary/60 text-[20px] shrink-0">chevron_right</span>
+<span>The Grand Ledger (Data Export)</span>
+</li>
+</ul>
+</div>
+<div class="mt-4">
+<button class="w-full flex items-center justify-center rounded-lg h-12 px-4 bg-primary text-white shadow-lg shadow-orange-500/30 hover:bg-[#e08e00] hover:shadow-orange-500/50 transition-all text-sm font-bold tracking-wide uppercase">
+                                Ascend to Mastery
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Guild Ledger (Table) -->
+<section class="py-12 bg-white border-t border-[#e6e2db]">
+<div class="px-4 md:px-10 lg:px-40 flex flex-col items-center">
+<div class="max-w-[960px] w-full flex flex-col gap-6">
+<div class="text-center">
+<h2 class="text-iron-dark text-2xl font-bold font-poppins tracking-tight">The Guild Ledger</h2>
+<p class="text-steel-gray text-sm mt-2">A complete record of capabilities.</p>
+</div>
+<div class="overflow-hidden rounded-xl border border-[#e6e2db] shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full min-w-[600px]">
+<thead>
+<tr class="bg-[#f8f7f5] border-b border-[#e6e2db]">
+<th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider w-1/3">Capability</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider w-1/3">Journeyman</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-primary uppercase tracking-wider w-1/3">Master Armorer</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e6e2db]">
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-iron-dark">Active Ingots</td>
+<td class="px-6 py-4 text-sm text-gray-600">3 Ingots</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">Unlimited</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-iron-dark">History Retention</td>
+<td class="px-6 py-4 text-sm text-gray-600">7 Days</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">Infinite Archive</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-iron-dark">AI Counsel</td>
+<td class="px-6 py-4 text-sm text-gray-600">Basic Nudges</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">Full Forge Master Persona</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-iron-dark">Data Export</td>
+<td class="px-6 py-4 text-sm text-gray-600">None</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">CSV &amp; JSON Ledger</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-iron-dark">Community Access</td>
+<td class="px-6 py-4 text-sm text-gray-600">Join 1 Club</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">Found &amp; Join Unlimited</td>
+</tr>
+<tr class="bg-white hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-iron-dark">Custom Rituals</td>
+<td class="px-6 py-4 text-sm text-gray-600">Standard Only</td>
+<td class="px-6 py-4 text-sm font-bold text-primary">Tempered Templates</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Smith's Queries (FAQ) -->
+<section class="py-16 px-4 md:px-10 lg:px-40 bg-[#f8f7f5]">
+<div class="max-w-[720px] mx-auto w-full flex flex-col gap-8">
+<div class="text-center">
+<h2 class="text-iron-dark text-2xl font-bold font-poppins tracking-tight">The Smith's Queries</h2>
+</div>
+<div class="flex flex-col gap-4">
+<!-- FAQ Item 1 -->
+<details class="group rounded-lg border border-[#d1d5db] bg-white overflow-hidden shadow-sm open:shadow-md transition-shadow">
+<summary class="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-iron-dark font-medium transition-colors hover:bg-gray-50 group-open:bg-gray-50">
+<span class="font-grotesk text-lg">What constitutes an 'active ingot'?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-4 pt-2 text-steel-gray leading-relaxed text-sm">
+                            An active ingot is a habit or task you are currently forging. You can track its progress daily. Once you have mastered a habit, you may archive it to make room for new metal on your anvil, or keep it active to maintain your streak.
+                        </div>
+</details>
+<!-- FAQ Item 2 -->
+<details class="group rounded-lg border border-[#d1d5db] bg-white overflow-hidden shadow-sm open:shadow-md transition-shadow">
+<summary class="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-iron-dark font-medium transition-colors hover:bg-gray-50 group-open:bg-gray-50">
+<span class="font-grotesk text-lg">Can I export my forge data?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-4 pt-2 text-steel-gray leading-relaxed text-sm">
+                            Aye. As a Master Armorer, you hold the keys to "The Grand Ledger". You may export your entire history, streaks, and notes into CSV or JSON formats at any time. Your data belongs to you, not the Guild.
+                        </div>
+</details>
+<!-- FAQ Item 3 -->
+<details class="group rounded-lg border border-[#d1d5db] bg-white overflow-hidden shadow-sm open:shadow-md transition-shadow">
+<summary class="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-iron-dark font-medium transition-colors hover:bg-gray-50 group-open:bg-gray-50">
+<span class="font-grotesk text-lg">Is the Master's oath binding?</span>
+<span class="transition group-open:rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</span>
+</summary>
+<div class="px-6 pb-4 pt-2 text-steel-gray leading-relaxed text-sm">
+                            Nay. The oath is one of temper, not chains. You may cancel your subscription at any moment from the Charter Hall. Your account will simply revert to the Journeyman status at the end of the moon's cycle.
+                        </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-iron-dark py-12 px-10 text-center border-t-4 border-primary">
+<div class="flex flex-col items-center gap-6">
+<div class="size-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">local_fire_department</span>
+</div>
+<div class="flex gap-6 text-gray-400 text-sm font-medium">
+<a class="hover:text-white transition-colors" href="#">The Guild</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Iron</a>
+<a class="hover:text-white transition-colors" href="#">Privacy Scroll</a>
+</div>
+<p class="text-gray-600 text-xs mt-4">© 2024 Iron Days Guild. All rights reserved in the realm.</p>
+</div>
+</footer>
+</div>
+</body></html>

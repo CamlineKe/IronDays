@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Iron Days - Forge Your Discipline</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@700;900&amp;family=Space+Grotesk:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#0c0a09", /* Very dark stone/black */
+                        "surface-dark": "#1c1917", /* Dark charcoal */
+                        "stone-accent": "#292524",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "heading": ["Poppins", "sans-serif"],
+                        "mono-brand": ["Space Grotesk", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px rgba(245, 159, 10, 0.5)",
+                        "glow-intense": "0 0 30px -5px rgba(245, 159, 10, 0.7)",
+                        "inner-stone": "inset 2px 2px 5px rgba(0,0,0,0.8), inset -1px -1px 2px rgba(255,255,255,0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0a09; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #44403c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59f0a; 
+        }
+
+        /* Utility for text strokes/outlines if needed */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Checkbox interaction simulation */
+        .checkbox-trigger:active .checkbox-inner {
+            background-color: #f59f0a;
+            box-shadow: 0 0 15px #f59f0a;
+            border-color: #f59f0a;
+        }
+        .checkbox-trigger:hover .checkbox-inner {
+            border-color: #f59f0a;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display overflow-x-hidden selection:bg-primary selection:text-black">
+<!-- Hero Section: The Grand Entrance -->
+<section class="relative flex min-h-screen w-full flex-col justify-center overflow-hidden">
+<!-- Background Video Placeholder -->
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40" data-alt="Abstract cinematic dark forge with floating embers and orange highlights" style='background-image: linear-gradient(to bottom, rgba(12, 10, 9, 0.3), rgba(12, 10, 9, 1)), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDT6IPthSKAUUgGegoZ06PCbRfyJwxogb4sqEJe4vbfqbAkbxtKXQNYmD0O9UA5l4nmlN23Su0wnRFGTxhATFIKH5XMMxGMX339bmgD2Fa-3HhcLNVulWux020KE7C2WnRtw48_WSjeXOQqffgXmtHMISUPBdK7-lU4m55AFIJhFv0r5-1y2rJtN83fkNgFVip4jyEm0RkSEW5Y5uN_4pCUEiCo4t0t3yui2J7VKjEznuu0CZJqGymDHf0ChXZ7Q4mP8T3uh0dGjg");'>
+</div>
+<!-- Overlay Gradient -->
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"></div>
+<div class="layout-container relative z-10 flex h-full grow flex-col justify-center px-4 md:px-40 py-20">
+<div class="layout-content-container flex flex-col max-w-[960px] mx-auto items-center text-center gap-8">
+<!-- Logo / Title -->
+<h1 class="font-heading text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-stone-500 drop-shadow-2xl" style="text-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+                    IRON DAYS
+                </h1>
+<!-- Tagline -->
+<div class="flex flex-col gap-4 max-w-2xl">
+<h2 class="font-mono-brand text-xl md:text-2xl font-light tracking-wide text-stone-300">
+                        Forge Your Discipline. Temper Your Will.
+                    </h2>
+<p class="font-display font-semibold text-stone-400 text-lg md:text-xl">
+                        The digital crucible where habits are not tracked, but <span class="text-primary glow-text">forged</span>.
+                    </p>
+</div>
+<!-- CTAs -->
+<div class="flex flex-col sm:flex-row gap-4 mt-8 w-full justify-center">
+<button class="group relative flex min-w-[200px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-14 px-8 bg-primary text-background-dark text-base font-bold tracking-widest shadow-glow hover:shadow-glow-intense transition-all duration-300 transform hover:-translate-y-1">
+<span class="relative z-10 flex items-center gap-2">
+                            ENTER THE FORGE
+                            <span class="material-symbols-outlined text-[20px] font-bold">arrow_forward</span>
+</span>
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+</button>
+<button class="group flex min-w-[200px] cursor-pointer items-center justify-center rounded-md h-14 px-8 border border-stone-600 bg-transparent text-white text-base font-bold tracking-widest hover:bg-stone-800 hover:border-stone-500 transition-all duration-300">
+<span class="opacity-80 group-hover:opacity-100">WITNESS THE PROCESS</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+<span class="material-symbols-outlined text-4xl text-stone-400">keyboard_arrow_down</span>
+</div>
+</section>
+<!-- Pillars Section -->
+<section class="relative w-full bg-background-dark py-24 px-4 md:px-20 border-t border-stone-800">
+<div class="max-w-[1200px] mx-auto flex flex-col gap-16">
+<div class="text-center">
+<h2 class="font-heading text-4xl md:text-5xl font-bold tracking-tighter text-white mb-4">THE PILLARS</h2>
+<div class="h-1 w-24 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Pillar 1: FORGE -->
+<div class="group relative flex flex-col items-center justify-between gap-6 rounded-md border border-stone-800 bg-surface-dark p-8 transition-all duration-500 hover:border-primary/50 hover:-translate-y-2 hover:shadow-glow min-h-[400px]">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-md"></div>
+<div class="relative z-10 mt-4 rounded-full bg-stone-900/50 p-6 border border-stone-700 group-hover:border-primary group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 0, 'wght' 200;">construction</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-3 mb-4">
+<h3 class="font-heading text-2xl font-bold tracking-wider text-white group-hover:text-primary transition-colors">FORGE</h3>
+<p class="font-display text-sm text-stone-400 leading-relaxed">Build unbreakable habits through repetition and unyielding consistency.</p>
+</div>
+<div class="w-full h-[1px] bg-stone-800 group-hover:bg-primary/30 transition-colors"></div>
+</div>
+<!-- Pillar 2: BREAK -->
+<div class="group relative flex flex-col items-center justify-between gap-6 rounded-md border border-stone-800 bg-surface-dark p-8 transition-all duration-500 hover:border-primary/50 hover:-translate-y-2 hover:shadow-glow min-h-[400px]">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-md"></div>
+<div class="relative z-10 mt-4 rounded-full bg-stone-900/50 p-6 border border-stone-700 group-hover:border-primary group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 0, 'wght' 200;">link_off</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-3 mb-4">
+<h3 class="font-heading text-2xl font-bold tracking-wider text-white group-hover:text-primary transition-colors">BREAK</h3>
+<p class="font-display text-sm text-stone-400 leading-relaxed">Shatter the chains of vice. Dismantle stagnation link by link.</p>
+</div>
+<div class="w-full h-[1px] bg-stone-800 group-hover:bg-primary/30 transition-colors"></div>
+</div>
+<!-- Pillar 3: COUNSEL -->
+<div class="group relative flex flex-col items-center justify-between gap-6 rounded-md border border-stone-800 bg-surface-dark p-8 transition-all duration-500 hover:border-primary/50 hover:-translate-y-2 hover:shadow-glow min-h-[400px]">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-md"></div>
+<div class="relative z-10 mt-4 rounded-full bg-stone-900/50 p-6 border border-stone-700 group-hover:border-primary group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 0, 'wght' 200;">settings_suggest</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-3 mb-4">
+<h3 class="font-heading text-2xl font-bold tracking-wider text-white group-hover:text-primary transition-colors">COUNSEL</h3>
+<p class="font-display text-sm text-stone-400 leading-relaxed">Receive cold, calculated wisdom from the algorithmic sage.</p>
+</div>
+<div class="w-full h-[1px] bg-stone-800 group-hover:bg-primary/30 transition-colors"></div>
+</div>
+<!-- Pillar 4: ASCEND -->
+<div class="group relative flex flex-col items-center justify-between gap-6 rounded-md border border-stone-800 bg-surface-dark p-8 transition-all duration-500 hover:border-primary/50 hover:-translate-y-2 hover:shadow-glow min-h-[400px]">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-md"></div>
+<div class="relative z-10 mt-4 rounded-full bg-stone-900/50 p-6 border border-stone-700 group-hover:border-primary group-hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 0, 'wght' 200;">landscape</span>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-3 mb-4">
+<h3 class="font-heading text-2xl font-bold tracking-wider text-white group-hover:text-primary transition-colors">ASCEND</h3>
+<p class="font-display text-sm text-stone-400 leading-relaxed">Rise above your former self. The view is clearer from the summit.</p>
+</div>
+<div class="w-full h-[1px] bg-stone-800 group-hover:bg-primary/30 transition-colors"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Crucible Preview Section -->
+<section class="relative w-full bg-[#13110f] py-24 px-4 overflow-hidden">
+<!-- Background Elements -->
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="max-w-[1000px] mx-auto flex flex-col items-center gap-12 relative z-10">
+<div class="flex flex-col items-center text-center gap-2">
+<span class="text-primary text-sm font-bold tracking-[0.2em] uppercase">The Interface</span>
+<h2 class="font-heading text-3xl md:text-5xl font-bold tracking-tight text-white">THE CRUCIBLE IN ACTION</h2>
+</div>
+<!-- Dashboard Mockup -->
+<div class="w-full rounded-xl border border-stone-700 bg-[#0a0a0a] shadow-2xl overflow-hidden relative">
+<!-- Mac Traffic Lights -->
+<div class="h-10 border-b border-stone-800 flex items-center px-4 gap-2 bg-[#121212]">
+<div class="w-3 h-3 rounded-full bg-stone-600"></div>
+<div class="w-3 h-3 rounded-full bg-stone-600"></div>
+<div class="w-3 h-3 rounded-full bg-stone-600"></div>
+</div>
+<!-- App Content -->
+<div class="p-6 md:p-10 flex flex-col gap-8">
+<!-- Header -->
+<div class="flex justify-between items-end pb-6 border-b border-stone-800">
+<div>
+<p class="text-stone-500 text-sm font-mono-brand uppercase mb-1">Thursday, Oct 24</p>
+<h3 class="text-3xl text-white font-bold">Daily Protocol</h3>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-2 w-32 bg-stone-800 rounded-full overflow-hidden">
+<div class="h-full w-[60%] bg-stone-600"></div>
+</div>
+<span class="text-xs text-stone-500">60%</span>
+</div>
+</div>
+<!-- Habit Rows -->
+<div class="flex flex-col gap-3">
+<!-- Row 1: Completed -->
+<div class="flex items-center p-4 rounded-lg bg-stone-900/50 border border-stone-800 opacity-60">
+<div class="w-6 h-6 rounded-full border border-stone-600 bg-stone-600 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-[16px] text-black font-bold">check</span>
+</div>
+<span class="text-stone-500 line-through font-medium">Deep Work (4h)</span>
+</div>
+<!-- Row 2: Interactive -->
+<div class="group checkbox-trigger relative flex items-center p-4 rounded-lg bg-stone-800/50 border border-stone-700 cursor-pointer transition-all hover:bg-stone-800 hover:border-stone-600">
+<div class="checkbox-inner w-6 h-6 rounded-full border-2 border-stone-500 mr-4 transition-all duration-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-black font-bold opacity-0 group-active:opacity-100">check</span>
+</div>
+<div class="flex-1">
+<span class="text-white font-semibold text-lg group-hover:text-primary/90 transition-colors">Morning Pages</span>
+</div>
+<span class="text-xs text-stone-500 font-mono-brand uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Strike to Complete</span>
+</div>
+<!-- Row 3: Pending -->
+<div class="flex items-center p-4 rounded-lg bg-stone-900/50 border border-stone-800">
+<div class="w-6 h-6 rounded-full border-2 border-stone-700 mr-4"></div>
+<span class="text-stone-400 font-medium">Cold Plunge</span>
+</div>
+</div>
+</div>
+</div>
+<p class="text-[#baaf9c] text-sm font-normal leading-normal text-center max-w-lg">
+                This is where the work is done. No fluff. No distractions. Just the strike.
+            </p>
+</div>
+</section>
+<!-- Fellowship Stones Section -->
+<section class="w-full bg-background-dark py-24 px-4 md:px-20 border-t border-stone-800">
+<div class="max-w-[1200px] mx-auto flex flex-col items-center gap-16">
+<h2 class="font-heading text-3xl md:text-4xl font-bold tracking-tight text-white text-center">FROM THE FELLOWSHIP</h2>
+<div class="flex flex-wrap justify-center gap-8 w-full">
+<!-- Stone 1 -->
+<div class="flex-1 min-w-[280px] max-w-[350px] aspect-[4/5] rounded-t-full rounded-b-md bg-[#1a1816] shadow-inner-stone p-8 flex flex-col items-center justify-center text-center gap-4 relative overflow-hidden group">
+<!-- Texture Overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAM9mi_SFJBAIqpoAc63i6-QmC23FaXfhrnTPrf_wp3n_N_DmDGzNQU6Keo5LTLike9n7MC-cYpw0QYKS0PLZcskcwcPhlN4L6AOEGwoleyirPbndRbGNOsVrzU-TfXYD580zzSVIqsTtwlJqvLq06f-xJwkazDX0BpGwM9K7OSW4JcCEb_5fN3InmCPtWAu0ST84uepPP0Wv4niW4X-g70oUuwCKaG_XKWo4RvvNMX3fNzrI-hmewEmJmsDtfUVo7YAEIxDy0xTg');"></div>
+<span class="material-symbols-outlined text-stone-600 text-[40px] mb-2">psychology</span>
+<div class="flex flex-col gap-1 z-10">
+<p class="text-stone-500 font-mono-brand text-sm tracking-widest uppercase">WILLS TEMPERED</p>
+<p class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-stone-400 to-stone-600 drop-shadow-sm" style="text-shadow: -1px -1px 0 rgba(255,255,255,0.1), 1px 1px 2px rgba(0,0,0,0.8);">10,000+</p>
+</div>
+</div>
+<!-- Stone 2 -->
+<div class="flex-1 min-w-[280px] max-w-[350px] aspect-[4/5] rounded-t-full rounded-b-md bg-[#1a1816] shadow-inner-stone p-8 flex flex-col items-center justify-center text-center gap-4 relative overflow-hidden group border-b-4 border-primary/20">
+<!-- Texture Overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC73_kog8Oevk-Rt7_GBA1UKvEXJIwgkfUJtYTQyRF7eZbVu1se0OxivtnSUww---Y0WoSB6RyOy8rMMlxzh-vf5qv17uN0wjzBBCTAClCk1jW18LkzQS1vgba-ckqWmd7ItqAaBMGiqPiooG_n6ejLi70iMHXRDnOeVOvKGqjPIApgGtNMu8JJ4feUEZQeZB_HH9fO947t5TbRBdUUDklQQV8paW4O_SnOJwtnW2J3-JEfUf57OOgP5zbxsWZCqGfwJSIyN1Up3Q');"></div>
+<span class="material-symbols-outlined text-primary/40 text-[40px] mb-2">humerus</span>
+<div class="flex flex-col gap-1 z-10">
+<p class="text-stone-500 font-mono-brand text-sm tracking-widest uppercase">HABITS STRUCK</p>
+<p class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-stone-400 to-stone-600 drop-shadow-sm" style="text-shadow: -1px -1px 0 rgba(255,255,255,0.1), 1px 1px 2px rgba(0,0,0,0.8);">1M+</p>
+</div>
+</div>
+<!-- Stone 3 -->
+<div class="flex-1 min-w-[280px] max-w-[350px] aspect-[4/5] rounded-t-full rounded-b-md bg-[#1a1816] shadow-inner-stone p-8 flex flex-col items-center justify-center text-center gap-4 relative overflow-hidden group">
+<!-- Texture Overlay -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrkD_UgNehklsabZrEmx0ywHGdMp-kQp8hsIati4XCChYhK_PEsiaZ6q8pmBffDFndzWp87Lk9EoeBhbq0HJPMsglU8D89rt6nyXbmPERSs6O1R9n6kTvnKPx7EdOgfZP4-XlRno_mdve9_Jji1zB5SXq-BiplCJgWrkUim8exfsOlWb25ZFEr8RaOKcgat-N96-yuEDvo-tltiZyzozinA6P8NeMxXTxvpZm5RQaaTSaHup_1vsIqpCHZUS4mSKhL8M8fNlt3Lw');"></div>
+<span class="material-symbols-outlined text-stone-600 text-[40px] mb-2">calendar_month</span>
+<div class="flex flex-col gap-1 z-10">
+<p class="text-stone-500 font-mono-brand text-sm tracking-widest uppercase">DAYS FORGED</p>
+<p class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-stone-400 to-stone-600 drop-shadow-sm" style="text-shadow: -1px -1px 0 rgba(255,255,255,0.1), 1px 1px 2px rgba(0,0,0,0.8);">500k+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Anvil / Footer -->
+<footer class="relative w-full bg-black py-32 px-4 flex flex-col items-center justify-center overflow-hidden">
+<!-- Shaft of Light Effect -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-stone-800/20 to-transparent blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center gap-10 text-center max-w-4xl">
+<!-- Anvil Icon (Using Material Symbol as placeholder for massive SVG) -->
+<div class="text-stone-800 hover:text-stone-700 transition-colors duration-1000">
+<span class="material-symbols-outlined text-[120px] md:text-[180px]" style="font-variation-settings: 'FILL' 1;">iron</span>
+</div>
+<h2 class="font-heading text-4xl md:text-6xl font-black text-white leading-tight">
+                Your Discipline Awaits<br/><span class="text-primary">The Hammer.</span>
+</h2>
+<button class="mt-4 flex min-w-[240px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-16 px-10 bg-primary text-background-dark text-lg font-bold tracking-widest shadow-glow hover:shadow-glow-intense transition-all duration-300 transform hover:scale-105">
+                ENTER THE FORGE
+            </button>
+<div class="mt-20 flex flex-col items-center gap-6">
+<div class="flex gap-8 text-sm font-display text-stone-500">
+<a class="hover:text-primary transition-colors" href="#">Privacy Forge</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Temperance</a>
+<a class="hover:text-primary transition-colors" href="#">Contact the Guild</a>
+</div>
+<p class="text-xs text-stone-700 font-mono-brand uppercase tracking-widest">
+                    IRON DAYS ©. Forge the life you are meant to hold.
+                </p>
+</div>
+</div>
+</footer>
+</body></html>

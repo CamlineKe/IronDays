@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Herald's Chronicle Inbox</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Roboto+Mono:wght@300;400&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221c10",
+                        "parchment": "#fdfbf7",
+                        "parchment-dark": "#2a2418",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "serif": ["EB Garamond", "serif"],
+                        "mono": ["Roboto Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar to match the theme if needed, sticking to standard for now but ensuring cleanliness */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sigil-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col items-center relative overflow-x-hidden text-[#181511] dark:text-[#e0dcd3]">
+<!-- Main Layout Container -->
+<div class="layout-container flex h-full grow flex-col w-full max-w-[1024px] relative px-4 md:px-6 lg:px-8 py-8">
+<!-- Scribe's Toolkit (Top Right Controls) -->
+<div class="absolute right-4 top-8 lg:right-0 lg:top-24 flex flex-col gap-3 z-10">
+<div class="group relative flex items-center justify-end">
+<span class="absolute right-12 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-background-dark text-white text-xs px-2 py-1 rounded font-display pointer-events-none">Mark All as Read</span>
+<button aria-label="Mark all as read" class="flex items-center justify-center size-10 rounded-full bg-white dark:bg-[#332a1d] border border-stone-200 dark:border-[#443a2a] text-[#574f45] dark:text-[#a89f91] hover:text-primary hover:border-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+</button>
+</div>
+<div class="group relative flex items-center justify-end">
+<span class="absolute right-12 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-background-dark text-white text-xs px-2 py-1 rounded font-display pointer-events-none">Settings of the Herald</span>
+<button aria-label="Settings" class="flex items-center justify-center size-10 rounded-full bg-white dark:bg-[#332a1d] border border-stone-200 dark:border-[#443a2a] text-[#574f45] dark:text-[#a89f91] hover:text-primary hover:border-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">ink_pen</span>
+</button>
+</div>
+<div class="group relative flex items-center justify-end">
+<span class="absolute right-12 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-background-dark text-white text-xs px-2 py-1 rounded font-display pointer-events-none">Clear the Archive</span>
+<button aria-label="Clear archive" class="flex items-center justify-center size-10 rounded-full bg-white dark:bg-[#332a1d] border border-stone-200 dark:border-[#443a2a] text-[#574f45] dark:text-[#a89f91] hover:text-red-600 hover:border-red-600 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">delete_sweep</span>
+</button>
+</div>
+</div>
+<!-- Header Section -->
+<header class="flex flex-col items-center justify-center py-10 mb-6 text-center">
+<div class="mb-4">
+<!-- Abstract decorative header element -->
+<div class="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 rounded-full"></div>
+</div>
+<h1 class="text-[#181511] dark:text-[#f0eadd] text-4xl md:text-5xl font-serif font-bold tracking-tight mb-3">THE HERALD'S CHRONICLE</h1>
+<p class="text-[#8a7b60] dark:text-[#a89f91] text-lg font-display italic font-light tracking-wide max-w-xl">
+                A record of fires stoked, ingots struck, and fellowships honored.
+            </p>
+</header>
+<!-- Main Content Feed -->
+<main class="w-full max-w-[800px] mx-auto flex flex-col gap-6 pb-20">
+<!-- TODAY SECTION -->
+<div>
+<div class="flex items-center justify-center mb-4">
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#d6d3cd] dark:via-[#443a2a] to-transparent max-w-[200px]"></div>
+<span class="text-[#8a7b60] dark:text-[#8a7b60] text-xs font-display font-medium tracking-widest uppercase px-4">Today</span>
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#d6d3cd] dark:via-[#443a2a] to-transparent max-w-[200px]"></div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Notification 1: Personal Streak (Unread) -->
+<div class="relative group bg-amber-50 dark:bg-[#2e2315] border border-amber-200/60 dark:border-amber-900/40 rounded-lg p-5 shadow-sm transition-all hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<!-- Left Anchor: Sigil -->
+<div class="shrink-0 relative">
+<div class="absolute inset-0 bg-orange-200 dark:bg-orange-900 rounded-full opacity-30 animate-ping"></div>
+<div class="relative flex items-center justify-center size-[50px] rounded-full bg-orange-100 dark:bg-orange-900/30 text-primary border border-orange-200 dark:border-orange-800 sigil-shadow">
+<span class="material-symbols-outlined text-[26px]">local_fire_department</span>
+</div>
+</div>
+<!-- Center Body -->
+<div class="flex flex-1 flex-col gap-1">
+<p class="text-[#2d2a26] dark:text-[#e6e2da] text-lg font-serif leading-relaxed">
+                                    Your anvil remains hot. <span class="font-bold text-[#181511] dark:text-white">5 days</span> of unbroken discipline.
+                                </p>
+<div class="flex items-center gap-3 text-xs font-mono text-[#8a7b60] dark:text-[#9c8f76]">
+<span class="font-bold text-primary uppercase tracking-wider">Unread</span>
+<span>•</span>
+<span>10:42 AM</span>
+</div>
+</div>
+<!-- Right Anchor: Action -->
+<div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 h-10 px-5 bg-primary hover:bg-orange-600 text-white font-display font-medium text-sm rounded transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>Log a Victory Note</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification 2: Milestone (Unread) -->
+<div class="relative group bg-amber-50 dark:bg-[#2e2315] border border-amber-200/60 dark:border-amber-900/40 rounded-lg p-5 shadow-sm transition-all hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<div class="shrink-0 relative">
+<div class="absolute inset-0 bg-slate-200 dark:bg-slate-700 rounded-full opacity-30 animate-pulse"></div>
+<div class="relative flex items-center justify-center size-[50px] rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 sigil-shadow">
+<span class="material-symbols-outlined text-[26px]">shield</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1">
+<p class="text-[#2d2a26] dark:text-[#e6e2da] text-lg font-serif leading-relaxed">
+                                    The Iron Brotherhood salutes you. You have reached the rank of <span class="italic text-slate-800 dark:text-slate-200">Journeyman</span>.
+                                </p>
+<div class="flex items-center gap-3 text-xs font-mono text-[#8a7b60] dark:text-[#9c8f76]">
+<span class="font-bold text-primary uppercase tracking-wider">Unread</span>
+<span>•</span>
+<span>09:15 AM</span>
+</div>
+</div>
+<div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 h-10 px-5 bg-white dark:bg-[#332a1d] hover:bg-slate-50 dark:hover:bg-[#3e3425] border border-slate-300 dark:border-[#554a3a] text-slate-800 dark:text-slate-200 font-display font-medium text-sm rounded transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+<span>Sound the Horn</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification 3: AI Insight (Unread) -->
+<div class="relative group bg-amber-50 dark:bg-[#2e2315] border border-amber-200/60 dark:border-amber-900/40 rounded-lg p-5 shadow-sm transition-all hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<div class="shrink-0 relative">
+<div class="absolute inset-0 bg-teal-200 dark:bg-teal-900 rounded-full opacity-30 animate-pulse-slow"></div>
+<div class="relative flex items-center justify-center size-[50px] rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 border border-teal-200 dark:border-teal-800 sigil-shadow">
+<span class="material-symbols-outlined text-[26px] animate-[spin_10s_linear_infinite]">settings</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1">
+<p class="text-[#2d2a26] dark:text-[#e6e2da] text-lg font-serif leading-relaxed">
+                                    The construct has analyzed your patterns. A new efficiency is suggested.
+                                </p>
+<div class="flex items-center gap-3 text-xs font-mono text-[#8a7b60] dark:text-[#9c8f76]">
+<span class="font-bold text-primary uppercase tracking-wider">Unread</span>
+<span>•</span>
+<span>08:00 AM</span>
+</div>
+</div>
+<div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0">
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 h-10 px-5 bg-white dark:bg-[#332a1d] hover:bg-teal-50 dark:hover:bg-[#2a3638] border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-display font-medium text-sm rounded transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">inventory</span>
+<span>Archive Insight</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- YESTERDAY SECTION -->
+<div class="mt-8">
+<div class="flex items-center justify-center mb-4">
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#d6d3cd] dark:via-[#443a2a] to-transparent max-w-[200px]"></div>
+<span class="text-[#8a7b60] dark:text-[#8a7b60] text-xs font-display font-medium tracking-widest uppercase px-4">Yesterday</span>
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#d6d3cd] dark:via-[#443a2a] to-transparent max-w-[200px]"></div>
+</div>
+<div class="flex flex-col gap-4 opacity-80 hover:opacity-100 transition-opacity">
+<!-- Notification 4: System Reminder (Read) -->
+<div class="relative group bg-white dark:bg-[#221c10] border border-[#e5e2dc] dark:border-[#3a3225] rounded-lg p-5 shadow-sm transition-all hover:border-primary/30">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<div class="shrink-0 relative">
+<div class="relative flex items-center justify-center size-[50px] rounded-full bg-[#f4f2ee] dark:bg-[#2a2418] text-[#8a7b60] dark:text-[#6b5f4a] border border-[#e5e2dc] dark:border-[#3a3225]">
+<span class="material-symbols-outlined text-[26px]">notifications</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1">
+<p class="text-[#574f45] dark:text-[#a89f91] text-lg font-serif leading-relaxed">
+                                    The forge awaits. Do not let the day cool without effort.
+                                </p>
+<div class="flex items-center gap-3 text-xs font-mono text-[#9ca3af] dark:text-[#6b5f4a]">
+<span>Yesterday</span>
+<span>•</span>
+<span>4:30 PM</span>
+</div>
+</div>
+<div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0 flex justify-end">
+<a class="text-sm font-display text-[#8a7b60] hover:text-[#574f45] dark:hover:text-[#d6d3cd] border-b border-transparent hover:border-[#8a7b60] transition-colors pb-0.5" href="#">
+                                    Dismiss
+                                </a>
+</div>
+</div>
+</div>
+<!-- Notification 5: Habit Check-in (Read) -->
+<div class="relative group bg-white dark:bg-[#221c10] border border-[#e5e2dc] dark:border-[#3a3225] rounded-lg p-5 shadow-sm transition-all hover:border-primary/30">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<div class="shrink-0 relative">
+<div class="relative flex items-center justify-center size-[50px] rounded-full bg-[#f0f4f8] dark:bg-[#1a2026] text-[#64748b] dark:text-[#475569] border border-[#e2e8f0] dark:border-[#334155]">
+<span class="material-symbols-outlined text-[26px]">hourglass_bottom</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1">
+<p class="text-[#574f45] dark:text-[#a89f91] text-lg font-serif leading-relaxed">
+                                    Morning Meditation recorded. The mind is a sharpened blade.
+                                </p>
+<div class="flex items-center gap-3 text-xs font-mono text-[#9ca3af] dark:text-[#6b5f4a]">
+<span>Yesterday</span>
+<span>•</span>
+<span>7:15 AM</span>
+</div>
+</div>
+<div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0 flex justify-end">
+<button class="flex items-center justify-center size-8 rounded hover:bg-background-light dark:hover:bg-[#2a2418] text-[#9ca3af] transition-colors" title="View details">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- EARLIER SECTION -->
+<div class="mt-8">
+<div class="flex items-center justify-center mb-4">
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#d6d3cd] dark:via-[#443a2a] to-transparent max-w-[200px]"></div>
+<span class="text-[#8a7b60] dark:text-[#8a7b60] text-xs font-display font-medium tracking-widest uppercase px-4">Earlier</span>
+<div class="h-px w-full bg-gradient-to-r from-transparent via-[#d6d3cd] dark:via-[#443a2a] to-transparent max-w-[200px]"></div>
+</div>
+<div class="flex flex-col gap-4 opacity-60 hover:opacity-90 transition-opacity">
+<!-- Notification 6: Old Personal Streak (Read) -->
+<div class="relative group bg-white dark:bg-[#221c10] border border-[#e5e2dc] dark:border-[#3a3225] rounded-lg p-5 shadow-sm transition-all">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<div class="shrink-0 relative">
+<div class="relative flex items-center justify-center size-[50px] rounded-full bg-[#fef3c7] dark:bg-[#451a03]/30 text-[#d97706] dark:text-[#d97706] border border-orange-100 dark:border-orange-900/30">
+<span class="material-symbols-outlined text-[26px]">local_fire_department</span>
+</div>
+</div>
+<div class="flex flex-1 flex-col gap-1">
+<p class="text-[#574f45] dark:text-[#a89f91] text-lg font-serif leading-relaxed line-through decoration-stone-300 dark:decoration-stone-700">
+                                    Your anvil remains hot. 4 days of unbroken discipline.
+                                </p>
+<div class="flex items-center gap-3 text-xs font-mono text-[#9ca3af] dark:text-[#6b5f4a]">
+<span>Monday</span>
+<span>•</span>
+<span>10:30 AM</span>
+</div>
+</div>
+<div class="shrink-0 w-full sm:w-auto mt-2 sm:mt-0 flex justify-end">
+<span class="text-xs font-display text-[#9ca3af] italic">Archived</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
